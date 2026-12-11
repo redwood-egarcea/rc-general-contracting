@@ -73,3 +73,7 @@ The Humanizer review covered the homepage review summary and link. The three tes
 ## Automatic Google rating, 2026-12-11
 
 The owner requested automatic updates. Google now supplies the rating and count through the verified Kincardine listing’s embedded map. This replaces the snapshot described above. The Humanizer review covered the map title and “Read our Google reviews” link in `src/content/site.json`. The link opens the listing’s Reviews tab even if the embedded map is unavailable. The original website testimonials remain unchanged.
+
+## Restored Google stars, 2026-12-11
+
+The owner requested the previous five-star display without the map. The Kincardine Google Business Profile showed 5.0 stars from 18 reviews at verification. The numeric score, star fills, accessible description and reviews link use the same summary. A singular count reads “Read 1 Google review”. The original three website testimonials remain unchanged.
