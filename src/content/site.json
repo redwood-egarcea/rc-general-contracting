@@ -5,8 +5,9 @@
   "googleBusiness": {
     "profileUrl": "https://www.google.com/maps?cid=172015792540609456",
     "reviewsUrl": "https://www.google.com/maps/place/RC+General+Contracting/@44.24844,-81.60504,17z/data=!4m8!3m7!1s0x882b9b5483059e9f:0x2631f73b223ebb0!8m2!3d44.24844!4d-81.60504!9m1!1b1!16s%2Fg%2F11gw37_lyf",
-    "rating": 5.0,
-    "reviewCount": 18
+    "embedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2857.990417617629!2d-81.60504!3d44.24843999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b9b5483059e9f%3A0x2631f73b223ebb0!2sRC%20General%20Contracting!5e0!3m2!1sen!2sca!4v1797006006261!5m2!1sen!2sca",
+    "embedTitle": "RC General Contracting in Kincardine, Ontario. Google rating, review count and map",
+    "reviewsLink": "Read our Google reviews"
   },
   "navigation": [
     {

@@ -216,12 +216,16 @@ test('the homepage links to the Kincardine Google reviews without JavaScript', a
   browser,
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.route('https://www.google.com/maps/embed?*', (route) =>
+    route.abort(),
+  );
   await page.goto('/#reviews');
   const section = page.getByRole('region', { name: 'What our clients say' });
   const { googleBusiness } = site;
   const link = section.getByRole('link', {
-    name: `${googleBusiness.rating.toFixed(1)} out of 5 stars. Read ${googleBusiness.reviewCount} Google reviews`,
+    name: 'Read our Google reviews',
   });
+  await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href', googleBusiness.reviewsUrl);
   const destination = new URL(googleBusiness.reviewsUrl);
   expect(destination.origin).toBe('https://www.google.com');
@@ -240,6 +244,56 @@ test('the homepage links to the Kincardine Google reviews without JavaScript', a
   );
   expect(business).not.toHaveProperty('aggregateRating');
   await page.close();
+});
+
+test('the rating comes from the public Google listing at phone and desktop widths', async ({
+  page,
+}) => {
+  // Keep CI independent of Maps availability. Check the real frame on release.
+  await page.route('https://www.google.com/maps/embed?*', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<p>Map loaded</p>' }),
+  );
+  const response = await page.goto('/#reviews');
+  const csp = response?.headers()['content-security-policy'];
+  expect(csp).toMatch(
+    /frame-src [^;]*https:\/\/www\.google\.com\/maps\/embed;/,
+  );
+  const section = page.locator('#reviews');
+  const frame = section.locator('iframe');
+  await expect(frame).toHaveAttribute('title', /Google rating, review count/);
+  await expect(frame).toHaveAttribute('loading', 'lazy');
+  const source = new URL((await frame.getAttribute('src')) ?? '');
+  expect(source.origin + source.pathname).toBe(
+    'https://www.google.com/maps/embed',
+  );
+  expect(source.searchParams.get('pb')).toContain(
+    '!1s0x882b9b5483059e9f:0x2631f73b223ebb0!',
+  );
+  await expect(section).not.toContainText(/Read \d+ Google reviews/);
+  await expect(section.locator('.review-score, .review-stars')).toHaveCount(0);
+  await frame.scrollIntoViewIfNeeded();
+  await expect(frame.contentFrame().getByText('Map loaded')).toBeVisible();
+  for (const width of [320, 360, 390, 410, 458, 768, 960, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const size = await frame.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const parent = el.parentElement!.getBoundingClientRect();
+      return {
+        layoutWidth: el.clientWidth,
+        visibleWidth: rect.width,
+        visibleHeight: rect.height,
+        containerWidth: parent.width,
+        containerHeight: parent.height,
+        left: rect.left,
+        right: rect.right,
+      };
+    });
+    expect(size.layoutWidth).toBeGreaterThanOrEqual(400);
+    expect(size.left).toBeGreaterThanOrEqual(-0.5);
+    expect(size.right).toBeLessThanOrEqual(width + 0.5);
+    expect(size.visibleWidth).toBeCloseTo(size.containerWidth, 0);
+    expect(size.visibleHeight).toBeCloseTo(size.containerHeight, 0);
+  }
 });
 
 test('public pages expose the same Ontario coverage without JavaScript', async ({
