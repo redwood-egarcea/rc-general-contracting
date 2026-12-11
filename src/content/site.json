@@ -2,6 +2,12 @@
   "name": "RC General Contracting Inc",
   "founder": "Joshua Newbigging",
   "foundingDate": "2017",
+  "googleBusiness": {
+    "profileUrl": "https://www.google.com/maps?cid=172015792540609456",
+    "reviewsUrl": "https://www.google.com/maps/place/RC+General+Contracting/@44.24844,-81.60504,17z/data=!4m8!3m7!1s0x882b9b5483059e9f:0x2631f73b223ebb0!8m2!3d44.24844!4d-81.60504!9m1!1b1!16s%2Fg%2F11gw37_lyf",
+    "rating": 5.0,
+    "reviewCount": 18
+  },
   "navigation": [
     {
       "label": "Services",
@@ -41,12 +47,9 @@
       "We perform most tasks in-house. For work we cannot legally complete ourselves, such as plumbing and electrical, we bring in trusted, fully licensed professionals. We are almost never held up by a trade and can maintain quality control so your project runs smoothly, is done properly and looks good."
     ],
     "reviewsHeading": "What our clients say",
-    "reviewSummary": "5.0 stars · 13 reviews",
-    "reviewCompany": "RC General Contracting INC.",
     "contactHeading": "Tell us about your project",
     "contactIntro": "Planning a renovation or a new build? Get in touch to discuss the work.",
-    "contactLink": "Contact us",
-    "reviewSource": "Rating displayed on our previous website"
+    "contactLink": "Contact us"
   },
   "services": {
     "title": "Construction in Kincardine & Saugeen Shores | RC General Contracting Inc",

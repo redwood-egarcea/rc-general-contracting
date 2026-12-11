@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import urlMap from '../docs/url-map.json' with { type: 'json' };
+import site from '../src/content/site.json' with { type: 'json' };
+import testimonials from '../src/content/testimonials.json' with { type: 'json' };
 
 const pages = [
   { path: '/', name: 'home', status: 200 },
@@ -208,6 +210,36 @@ test('every URL resolves with its expected status', async ({ request }) => {
     if (entry.status === 301)
       expect(response.headers().location).toContain(entry.new);
   }
+});
+
+test('the homepage links to the Kincardine Google reviews without JavaScript', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/#reviews');
+  const section = page.getByRole('region', { name: 'What our clients say' });
+  const { googleBusiness } = site;
+  const link = section.getByRole('link', {
+    name: `${googleBusiness.rating.toFixed(1)} out of 5 stars. Read ${googleBusiness.reviewCount} Google reviews`,
+  });
+  await expect(link).toHaveAttribute('href', googleBusiness.reviewsUrl);
+  const destination = new URL(googleBusiness.reviewsUrl);
+  expect(destination.origin).toBe('https://www.google.com');
+  expect(destination.pathname).toContain('/maps/place/RC+General+Contracting/');
+  expect(destination.pathname).toContain(':0x2631f73b223ebb0!');
+  expect(destination.pathname).toContain('!9m1!1b1!');
+  await expect(section.locator('blockquote')).toHaveText(
+    testimonials.map(({ quote }) => quote),
+  );
+  await expect(section).not.toContainText('previous website');
+  const business = JSON.parse(
+    await page.locator('script[type="application/ld+json"]').innerText(),
+  );
+  expect(business.sameAs).toContain(
+    'https://www.google.com/maps?cid=172015792540609456',
+  );
+  expect(business).not.toHaveProperty('aggregateRating');
+  await page.close();
 });
 
 test('public pages expose the same Ontario coverage without JavaScript', async ({

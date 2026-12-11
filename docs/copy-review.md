@@ -63,3 +63,9 @@ The owner subsequently requested that the introduction disappear after the detai
 Reviewed the home, services, service areas and contact copy in `src/content/site.json` and the three service descriptions in `src/content/services.json` using Humanizer in file mode. The owner supplied all ten locations. The permit references come from the [five public resources in the review](local-seo-review.md#local-coverage). Project examples describe services already offered. They make no claim about work completed in any particular town. Kincardine remains the base and Guelph appears only in the company history.
 
 The old review website no longer resolves at its linked address. The rating, attribution and all three quotations remain unchanged. No new street address, office, project outcome, delivery promise, review score or credential was added. The legal and consent copy is unchanged.
+
+## Google reviews, 2026-12-11
+
+The [public Kincardine listing](https://www.google.com/maps?cid=172015792540609456) links to rcgcinc.ca and showed a 5.0 rating from 18 reviews on 11 December 2026. The homepage now links directly to its Reviews tab. The score and count in `src/content/site.json` are a snapshot. Check both against the listing when refreshing this section.
+
+The Humanizer review covered the homepage review summary and link. The three testimonials retain their original website wording, names, dates and ratings. The Google rating refers to the profile as a whole. The site does not label the testimonials as Google quotations or include review scores in structured data.
