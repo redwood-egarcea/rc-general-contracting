@@ -203,7 +203,7 @@ ul {
 .not-found p {
   margin-top: 24px;
 }
-.recovery-links {
+.action-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -246,6 +246,43 @@ ul {
 }
 .services-detail .button {
   margin-top: 24px;
+}
+.area-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(40px, 6vw, 80px);
+}
+.area-summary h2 + p {
+  margin-top: 20px;
+  max-width: 42ch;
+}
+.area-summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area-summary li + li a {
+  border-top: 1px solid var(--color-divider);
+}
+.area-summary a {
+  width: 100%;
+}
+.area-summary a,
+.area-guide .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 12px;
+}
+.area-guide {
+  margin-bottom: 48px;
+}
+.area-guide section {
+  padding: 40px 0;
+  border-top: 1px solid var(--color-divider);
+}
+.area-guide .text-link {
+  margin-top: 12px;
 }
 .reading h2 {
   margin-bottom: 24px;
@@ -697,7 +734,13 @@ button:disabled {
     gap: 12px;
   }
   .site-header nav {
-    gap: 24px;
+    gap: 16px;
+  }
+  .site-header nav a {
+    font-size: 1.125rem;
+  }
+  .hero-action .button {
+    padding-inline: 12px;
   }
   .hero-intro {
     gap: 40px;
@@ -721,9 +764,14 @@ button:disabled {
     aspect-ratio: 4 / 3;
   }
   .page-hero,
-  .services-detail {
+  .services-detail,
+  .area-columns {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .area-guide section {
+    padding: 28px 0;
+    gap: 16px;
   }
   .page-hero {
     padding-block: 16px 32px;
@@ -747,11 +795,14 @@ button:disabled {
     padding-top: 16px;
   }
   .brand {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 5.5vw, 1.25rem);
     max-width: 100%;
   }
+  .brand .brand-mark {
+    width: 64px;
+  }
   .site-header nav {
-    gap: 28px;
+    gap: 8px;
     width: 100%;
     justify-content: space-between;
   }
@@ -781,7 +832,6 @@ button:disabled {
     font-size: 1.125rem;
     min-height: 48px;
     width: 100%;
-    padding-inline: 12px;
   }
   .hero-photo {
     height: auto;
@@ -816,8 +866,10 @@ button:disabled {
     display: block;
   }
   .site-footer nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     margin-top: 24px;
-    gap: 24px;
+    gap: 8px 24px;
   }
   .home-contact {
     padding-top: 32px;

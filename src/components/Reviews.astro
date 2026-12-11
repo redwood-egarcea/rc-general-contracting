@@ -14,9 +14,7 @@ const reviews = (await getCollection('testimonials')).sort(
       <br />
       {site.home.reviewSummary}
     </p>
-    <a class="text-link" href={site.home.reviewSourceUrl}>
-      {site.home.reviewSource}
-    </a>
+    <p>{site.home.reviewSource}</p>
   </div>
   <div>
     {reviews.map(({ data }) => (

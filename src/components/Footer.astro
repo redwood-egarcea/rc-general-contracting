@@ -15,7 +15,13 @@ import BrandMark from './BrandMark.astro';
           {link.label}
         </a>
       ))}
-      <a href="/contact/">{site.navigation[2].label}</a>
+      {site.navigation
+        .filter(
+          ({ href }) => href === '/service-areas/' || href === '/contact/',
+        )
+        .map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
     </nav>
   </div>
   <p>{site.copyright}</p>

@@ -14,7 +14,7 @@ The owner confirmed a Cloudflare-provided `workers.dev` hostname, retaining the 
 
 ## Users
 
-The current site addresses residential and commercial construction clients. The owner confirmed Kincardine as the service area on 23 September 2026. Do not infer a surrounding service radius or additional towns. The source says the business relocated from Guelph to Kincardine in 2026; retain that history without implying that Guelph is still served.
+The site addresses residential and commercial construction clients. On 11 December 2026 the owner confirmed coverage in Kincardine, Tiverton, Inverhuron, Saugeen Shores (including Port Elgin and Southampton), Ripley, Point Clark, Paisley and Huron County, Ontario. This supersedes the September Kincardine-only brief. Do not infer a service radius or additional towns. The business relocated from Guelph to Kincardine in 2026. Retain that history without implying that Guelph is still served.
 
 ## Product Purpose
 

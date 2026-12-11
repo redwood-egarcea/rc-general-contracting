@@ -6,6 +6,7 @@ import urlMap from '../docs/url-map.json' with { type: 'json' };
 const pages = [
   { path: '/', name: 'home', status: 200 },
   { path: '/services/', name: 'services', status: 200 },
+  { path: '/service-areas/', name: 'service-areas', status: 200 },
   { path: '/contact/', name: 'contact', status: 200 },
   { path: '/missing-page/', name: '404', status: 404 },
 ];
@@ -209,6 +210,124 @@ test('every URL resolves with its expected status', async ({ request }) => {
   }
 });
 
+test('public pages expose the same Ontario coverage without JavaScript', async ({
+  browser,
+}) => {
+  const expectedAreas = [
+    'Huron County',
+    'Inverhuron',
+    'Kincardine',
+    'Paisley',
+    'Point Clark',
+    'Port Elgin',
+    'Ripley',
+    'Saugeen Shores',
+    'Southampton',
+    'Tiverton',
+  ];
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const guide = await context.newPage();
+  await guide.goto('/service-areas/');
+  for (const { path, status } of pages) {
+    await page.goto(path);
+    const schema = page.locator('script[type="application/ld+json"]');
+    if (status === 404) {
+      await expect(schema).toHaveCount(0);
+      await expect(page.locator('meta[name=robots]')).toHaveAttribute(
+        'content',
+        /noindex/,
+      );
+      continue;
+    }
+    const business = JSON.parse(await schema.innerText());
+    expect(business['@type']).toBe('GeneralContractor');
+    expect(
+      business.areaServed.map((area: { name: string }) => area.name).sort(),
+    ).toEqual(expectedAreas);
+    expect(business).not.toHaveProperty('telephone');
+    expect(business).not.toHaveProperty('email');
+    const coverage = page.locator(
+      path === '/service-areas/' ? '.area-guide h2' : '.area-summary a',
+    );
+    const headings = await coverage.allInnerTexts();
+    for (const name of expectedAreas)
+      expect(headings.join(' ')).toContain(name);
+    for (const area of business.areaServed) {
+      expect(area.containedInPlace.name).toBe('Ontario');
+      expect(area.containedInPlace.containedInPlace.name).toBe('Canada');
+      if (area.name === 'Huron County')
+        expect(area['@type']).toBe('AdministrativeArea');
+    }
+    if (path === '/service-areas/') continue;
+    for (const link of await coverage.all()) {
+      const href = (await link.getAttribute('href')) ?? '';
+      expect(href).toMatch(/^\/service-areas\/#[a-z-]+$/);
+      const section = guide.locator(new URL(href, guide.url()).hash);
+      await expect(section.locator('h2')).toHaveText(await link.innerText());
+      await expect(section.getByRole('link')).toHaveAttribute(
+        'href',
+        /^https:\/\//,
+      );
+    }
+  }
+  await context.close();
+});
+
+test('sitemap and search snippets match the canonical pages', async ({
+  page,
+  request,
+}) => {
+  const origin = process.env.PUBLIC_SITE_URL || 'http://localhost:8797';
+  const contentPages = pages.filter(({ status }) => status === 200);
+  const titles = new Set();
+  const descriptions = new Set();
+  const production = new URL(origin).origin === 'https://rcgcinc.ca';
+  const robots = await (await request.get('/robots.txt')).text();
+  if (production) {
+    expect(robots).toContain('Sitemap: https://rcgcinc.ca/sitemap-index.xml');
+    expect(robots).toContain('Disallow: /api/');
+    expect(robots).not.toMatch(/^Disallow: \/$/m);
+  } else {
+    expect(robots).not.toContain('Sitemap:');
+  }
+  const index = await request.get('/sitemap-index.xml');
+  expect(await index.text()).toContain(new URL('/sitemap-0.xml', origin).href);
+  const sitemap = await request.get('/sitemap-0.xml');
+  const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => match[1],
+  );
+  expect(urls.sort()).toEqual(
+    contentPages.map(({ path }) => new URL(path, origin).href).sort(),
+  );
+  for (const { path } of contentPages) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const url = new URL(path, origin).href;
+    const directives = page.locator('meta[name=robots]');
+    if (production) await expect(directives).toHaveCount(0);
+    else await expect(directives).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      url,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      'content',
+      url,
+    );
+    const title = await page.title();
+    const description =
+      (await page.locator('meta[name=description]').getAttribute('content')) ??
+      '';
+    expect(title).toBeTruthy();
+    expect(description).toBeTruthy();
+    expect(description.length).toBeLessThan(155);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  expect(titles.size).toBe(contentPages.length);
+  expect(descriptions.size).toBe(contentPages.length);
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [360, 768, 1024, 1440, 1920]) {
     test(`${colorScheme} layouts at ${width}px`, async ({ page }) => {
@@ -232,6 +351,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
           );
         });
         await expect(page.locator('h1')).toHaveCount(1);
+        const navRows = await page
+          .locator('header nav a')
+          .evaluateAll(
+            (links) =>
+              new Set(links.map((link) => link.getBoundingClientRect().top))
+                .size,
+          );
+        expect(navRows).toBe(1);
         expect(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,

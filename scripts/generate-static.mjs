@@ -1,10 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { parse } from 'jsonc-parser';
+import { indexable, site } from './site-config.mjs';
 
-const config = parse(
-  await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'),
-);
-const site = process.env.PUBLIC_SITE_URL || config.vars.PUBLIC_SITE_URL;
 const map = JSON.parse(
   await readFile(new URL('../docs/url-map.json', import.meta.url), 'utf8'),
 );
@@ -16,9 +12,14 @@ await writeFile(
   new URL('../public/_redirects', import.meta.url),
   `# Generated from docs/url-map.json\n${redirects}\n`,
 );
+let rules = 'Disallow: /';
+if (indexable) {
+  rules = `Allow: /\nDisallow: /api/\nSitemap: ${new URL('/sitemap-index.xml', site).href}`;
+} else if (site.startsWith('https://')) {
+  // Crawlers need access to see noindex on hosted previews.
+  rules = 'Disallow: /api/';
+}
 await writeFile(
   new URL('../public/robots.txt', import.meta.url),
-  site?.startsWith('https://')
-    ? `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${new URL('/sitemap-index.xml', site).href}\n`
-    : 'User-agent: *\nDisallow: /\n',
+  `User-agent: *\n${rules}\n`,
 );

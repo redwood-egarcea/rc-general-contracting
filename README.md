@@ -1,6 +1,6 @@
 # RC General Contracting Inc website
 
-Astro 7 with strict TypeScript, plain CSS, static pages and Cloudflare Workers API routes. The owner approved the audit, URL map and **Rooms in focus** design direction. Home, services, contact and 404 pages are implemented. Copy was approved by the owner’s “Commit and deploy” instruction. The site is live at [rcgcinc.ca](https://rcgcinc.ca). Deployment evidence and remaining work are recorded in [docs/quality.md](docs/quality.md).
+Astro 7 with strict TypeScript, plain CSS, static pages and Cloudflare Workers API routes. The public pages cover home, services, service areas and contact, with a separate 404 page. The site is live at [rcgcinc.ca](https://rcgcinc.ca). See [deployment history](docs/quality.md) and the [local SEO review](docs/local-seo-review.md) for the differences between the live site and the December build.
 
 The production site runs in the business Cloudflare account on Worker Custom Domains. HTTP and `www.rcgcinc.ca` redirect to `https://rcgcinc.ca`, preserving paths and query strings. The earlier workers.dev preview remains in its original account. Email sending awaits the owner's provider selection and verified sender. The contact page displays this limitation and links to direct contact options. Until delivery is configured, valid submissions return a clear 503 failure and preserve the visitor's text. Both email and phone reveal were verified on the new live domain with production Turnstile. No real email has been sent.
 
@@ -39,7 +39,7 @@ npm run build
 
 ## Editing content
 
-- `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts.
+- `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts. Edit `areas.groups` to change the public guide, service-area links and contractor markup together. Keep group IDs stable for existing links.
 - `src/content/services.json`: service collection, validated by Zod.
 - `src/content/testimonials.json`: exact source testimonials, names, dates and ratings. Preserve quotations unless the owner approves a change.
 - `src/content/messages.json`: form and contact-reveal states, validation and errors.
@@ -53,6 +53,8 @@ Every new public statement must have a source. Review new prose through the inst
 Write an Impeccable surface brief within the approved system. Create reusable components and a composition-only route under `src/pages/`. Use `Base.astro` with a title and description under 155 characters. Add the approved route or redirect to `docs/url-map.json`. Run the page critique and Taste preflight, then the applicable quality checks. Pages prerender by default; only `/api/*` exports `prerender = false`.
 
 ## Configuration and secrets
+
+Only builds targeting the HTTPS origin in `wrangler.jsonc` advertise their sitemap and allow indexing. Set `PUBLIC_SITE_URL` to the preview's own origin when building a separate preview. Reusing production files on another hostname also reuses their production metadata.
 
 Root `wrangler.jsonc` pins the business account, custom domains, public Turnstile keys, canonical hostname, hostname allowlist, asset routing and rate-limit bindings. Cloudflare Web Analytics uses automatic snippet installation for this zone; `PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` is deliberately empty to avoid injecting a second beacon. Astro reads only explicitly allowed `PUBLIC_*` settings. Non-local builds reject absent or dummy Turnstile site keys. Static `_redirects` and robots rules are generated at build time; the build adds CSP hashes for its inline metadata scripts. The Cloudflare adapter emits its deployment configuration under `dist/server/`, pointing to `dist/client/` assets. Use Wrangler from the repository root so it follows this generated configuration.
 

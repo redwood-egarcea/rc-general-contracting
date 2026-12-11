@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import ContactReveal from '../../components/ContactReveal.astro';
 import ContactFallback from '../../components/ContactFallback.astro';
+import AreaSummary from '../../components/AreaSummary.astro';
 import ContactScripts from '../../components/ContactScripts.astro';
 import { site } from '../../lib/site';
 ---
@@ -19,6 +20,7 @@ import { site } from '../../lib/site';
     <aside class="contact-options">
       <ContactReveal id="direct" />
       <ContactFallback />
+      <AreaSummary compact />
     </aside>
     <ContactForm />
   </div>

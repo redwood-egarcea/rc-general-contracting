@@ -4,6 +4,7 @@
     "order": 1,
     "title": "Design and planning",
     "description": "We work with you on drawings, designs and 3D renderings to develop your vision. Our design services include engineering and permits.",
+    "detail": "We work with you on drawings and 3D renderings so you can see how a space will look before construction starts. Our design work also covers engineering and permits.",
     "items": [
       "Drawings and designs",
       "3D renderings",
@@ -15,6 +16,7 @@
     "order": 2,
     "title": "Renovations and new builds",
     "description": "We provide turnkey renovations, large or small, and new builds for residential and commercial clients.",
+    "detail": "We handle renovations of all sizes, from a single room to a full remodel. For a new home or commercial building, we can take the project from drawings through construction and finishing.",
     "items": [
       "Residential construction",
       "Commercial construction",
@@ -27,6 +29,7 @@
     "order": 3,
     "title": "Construction and finishing",
     "description": "Our work includes the structure, surfaces and details that bring a space together.",
+    "detail": "If you’re renovating a kitchen, the work might include new flooring, tile, trim and cabinetry. We also take on framing, drywall and outdoor projects such as decks and fences.",
     "groupedItems": [
       "Framing and drywall",
       "Flooring, tiling and waterproofing",
