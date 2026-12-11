@@ -53,7 +53,7 @@ const structured = {
   },
   founder: { '@type': 'Person', name: site.founder },
   foundingDate: site.foundingDate,
-  sameAs: site.socials.map((s) => s.href),
+  sameAs: [site.googleBusiness.profileUrl, ...site.socials.map((s) => s.href)],
   image: imageUrl,
   logo: new URL(logoImage, siteUrl).href,
 };
