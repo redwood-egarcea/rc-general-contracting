@@ -42,11 +42,14 @@ npm run build
 - `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts. Edit `areas.groups` to change the public guide, service-area links and contractor markup together. Keep group IDs stable for existing links.
 - `src/content/services.json`: service collection, validated by Zod.
 - `src/content/testimonials.json`: exact source testimonials, names, dates and ratings. Preserve quotations unless the owner approves a change.
+- Google supplies the current business rating and review count in the homepage map as it loads. Keep the three URLs in `site.json` under `googleBusiness` pointed at the same listing. The direct reviews link remains available when Maps is blocked. To replace the embed, use Google Maps’ Share menu, choose Embed a map and copy the iframe source. Check the score and count visually on phones and desktops since Google can change the embedded layout.
 - `src/content/messages.json`: form and contact-reveal states, validation and errors.
 - `src/assets/`: approved original company imagery, processed through Astro Image/Picture.
 - `src/styles/global.css`: selected light/dark tokens, layout and interaction styling.
 
 Every new public statement must have a source. Review new prose through the installed Humanizer skill in file mode and update [docs/copy-review.md](docs/copy-review.md). The original source archive remains unchanged. [DESIGN.md](DESIGN.md) governs typography, colors, spacing and motion.
+
+The workflow uses Node 24 and pins GitHub’s official actions to release commits. The scoped npm override for SVGO 4.1.0 selects the patched CSS selector parser. Remove it when SVGO supports the fixed version directly, then check the dependency tree with `npm ls css-what` and rerun the build and tests.
 
 ## Adding a page
 

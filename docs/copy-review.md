@@ -69,3 +69,7 @@ The old review website no longer resolves at its linked address. The rating, att
 The [public Kincardine listing](https://www.google.com/maps?cid=172015792540609456) links to rcgcinc.ca and showed a 5.0 rating from 18 reviews on 11 December 2026. The homepage now links directly to its Reviews tab. The score and count in `src/content/site.json` are a snapshot. Check both against the listing when refreshing this section.
 
 The Humanizer review covered the homepage review summary and link. The three testimonials retain their original website wording, names, dates and ratings. The Google rating refers to the profile as a whole. The site does not label the testimonials as Google quotations or include review scores in structured data.
+
+## Automatic Google rating, 2026-12-11
+
+The owner requested automatic updates. Google now supplies the rating and count through the verified Kincardine listing’s embedded map. This replaces the snapshot described above. The Humanizer review covered the map title and “Read our Google reviews” link in `src/content/site.json`. The link opens the listing’s Reviews tab even if the embedded map is unavailable. The original website testimonials remain unchanged.
