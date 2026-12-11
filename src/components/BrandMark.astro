@@ -15,7 +15,7 @@ const { compact = false } = Astro.props;
   fit="cover"
   position="center"
   widths={[128, 256]}
-  sizes={compact ? '64px' : '88px'}
+  sizes={compact ? '64px' : '(max-width: 767px) 64px, 88px'}
   format="webp"
   loading={compact ? 'lazy' : 'eager'}
   class:list={['brand-mark', { 'brand-mark-compact': compact }]}

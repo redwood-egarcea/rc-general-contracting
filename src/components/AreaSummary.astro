@@ -1,0 +1,23 @@
+---
+import { areaGroups, site } from '../lib/site';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<section
+  class:list={['area-summary', { 'section wrap area-columns': !compact }]}
+>
+  <div>
+    <h2>{site.areas.summaryHeading}</h2>
+    {!compact && <p>{site.areas.summaryIntro}</p>}
+  </div>
+  <ul role="list">
+    {areaGroups.map(({ id, heading }) => (
+      <li>
+        <a href={`/service-areas/#${id}`}>{heading}</a>
+      </li>
+    ))}
+  </ul>
+</section>

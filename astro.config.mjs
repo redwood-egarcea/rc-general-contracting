@@ -2,19 +2,12 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
-import { readFileSync } from 'node:fs';
-import { parse } from 'jsonc-parser';
+import { indexable, site, vars } from './scripts/site-config.mjs';
 
-const { vars } = parse(
-  readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8'),
-);
-const site =
-  process.env.PUBLIC_SITE_URL ||
-  vars.PUBLIC_SITE_URL ||
-  'http://localhost:4325';
 const local = ['localhost', '127.0.0.1'].includes(new URL(site).hostname);
 const publicVariables = {
   PUBLIC_SITE_URL: site,
+  PUBLIC_INDEXABLE: indexable,
   PUBLIC_TURNSTILE_SITE_KEY:
     process.env.PUBLIC_TURNSTILE_SITE_KEY ||
     vars.PUBLIC_TURNSTILE_SITE_KEY ||

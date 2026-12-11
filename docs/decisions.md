@@ -5,7 +5,7 @@
 | Topic | Confirmed decision |
 | --- | --- |
 | Public name | RC General Contracting Inc. Use this in new copy; retain old variants in the source archive. |
-| Service area | Kincardine. Do not add nearby towns or a service radius. |
+| Service area | Kincardine. Superseded by the December 2026 coverage update below. |
 | Current photos | They depict company work and may be reused. No project names, clients, dates, or addresses were supplied. |
 | Hosting address | Use `workers.dev` and retain the requested Workers stack, confirmed in the follow-up. No new domain purchase is requested. |
 | Analytics | Use Cloudflare Web Analytics in place of GoDaddy C2 and its loader. Implementation is pending the build. |
@@ -150,3 +150,7 @@ The owner requested an automatic check on page load, followed by both contact de
 One successful server-side verification returns both contacts. The old optional `kind` request remains supported for cached clients. No token is reused to fetch a second detail; duplicate and stale callbacks are ignored. Existing hostname/action checks, request guards, no-store responses and production rate limits remain intact. A 30-second widget deadline exposes the manual retry if no callback arrives; script and API requests also have bounded timeouts.
 
 Automatic completion leaves focus alone. A keyboard-triggered retry moves focus through its status to the email link only if the visitor has not moved elsewhere. The result area reserves space to reduce layout movement. The local browser test configuration raises only its synthetic API traffic limit to accommodate the viewport matrix; production stays at 20 requests per minute per IP, and limiter enforcement remains covered by server tests.
+
+## Ontario service areas, 2026-12-11
+
+The owner supplied ten service areas, recorded in [PRODUCT.md](../PRODUCT.md). One guide at `/service-areas/` groups communities by the municipal resources useful to owners planning construction. The service area list and the contractor's structured data come from the same source. The former review-source link no longer resolves, so the historical rating and attribution remain as text. The [review](local-seo-review.md) distinguishes the live baseline, changes tested locally and remaining work in external accounts.

@@ -45,7 +45,7 @@ const fullFraming = await getImage({
       {services.map(({ id, data }) => (
         <article id={id}>
           <h3>{data.title}</h3>
-          <p>{data.description}</p>
+          <p>{data.detail}</p>
           <ul class="service-items">
             {(data.groupedItems ?? data.items).map((item) => (
               <li>{item}</li>

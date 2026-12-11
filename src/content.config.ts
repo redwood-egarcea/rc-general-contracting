@@ -8,6 +8,7 @@ const services = defineCollection({
     order: z.number(),
     title: z.string(),
     description: z.string(),
+    detail: z.string(),
     items: z.array(z.string()),
     groupedItems: z.array(z.string()).optional(),
   }),
