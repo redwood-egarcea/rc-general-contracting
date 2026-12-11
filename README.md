@@ -42,7 +42,7 @@ npm run build
 - `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts. Edit `areas.groups` to change the public guide, service-area links and contractor markup together. Keep group IDs stable for existing links.
 - `src/content/services.json`: service collection, validated by Zod.
 - `src/content/testimonials.json`: exact source testimonials, names, dates and ratings. Preserve quotations unless the owner approves a change.
-- Google supplies the current business rating and review count in the homepage map as it loads. Keep the three URLs in `site.json` under `googleBusiness` pointed at the same listing. The direct reviews link remains available when Maps is blocked. To replace the embed, use Google Maps’ Share menu, choose Embed a map and copy the iframe source. Check the score and count visually on phones and desktops since Google can change the embedded layout.
+- The homepage displays the Google rating as five stars beside the reviews link. It renders the last release's verified figures in HTML, then requests `/api/google-rating` on load. The Worker reads the latest validated [rating record](src/content/google-rating.json) from the protected `main` branch. If a request fails, the HTML and reviews link remain usable. The link title includes the observation date. Visitors make no request to Google Maps unless they follow the link.
 - `src/content/messages.json`: form and contact-reveal states, validation and errors.
 - `src/assets/`: approved original company imagery, processed through Astro Image/Picture.
 - `src/styles/global.css`: selected light/dark tokens, layout and interaction styling.
@@ -50,6 +50,12 @@ npm run build
 Every new public statement must have a source. Review new prose through the installed Humanizer skill in file mode and update [docs/copy-review.md](docs/copy-review.md). The original source archive remains unchanged. [DESIGN.md](DESIGN.md) governs typography, colors, spacing and motion.
 
 The workflow uses Node 24 and pins GitHub’s official actions to release commits. The scoped npm override for SVGO 4.1.0 selects the patched CSS selector parser. Remove it when SVGO supports the fixed version directly, then check the dependency tree with `npm ls css-what` and rerun the build and tests.
+
+## Refreshing the Google rating
+
+The scheduled local Codex check reads the overall rating and total number of reviews on the [Kincardine Google Business Profile](https://www.google.com/maps?cid=172015792540609456). It runs on the owner's Mac while Codex is available. It does not collect reviewer names or text. No Google Cloud billing or API key is configured.
+
+When Google shows different figures, run `node scripts/record-google-rating.mjs <rating> <review-count>` on a branch based on current `main`. This changes only `src/content/google-rating.json`. Merge the data-only pull request after the required quality check passes. Confirm both figures on [the public feed](https://rcgcinc.ca/api/google-rating) and [the homepage](https://rcgcinc.ca/#reviews) after the caches refresh. No Worker deployment is needed for a data-only update. Keep the previous figures if the listing or either figure cannot be verified. When the figures have not changed, the script leaves the file and observation date untouched.
 
 ## Adding a page
 

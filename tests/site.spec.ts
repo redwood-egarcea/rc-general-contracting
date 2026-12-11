@@ -3,6 +3,8 @@ import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import urlMap from '../docs/url-map.json' with { type: 'json' };
 import site from '../src/content/site.json' with { type: 'json' };
+import { isGoogleRating, reviewLabel } from '../src/lib/google-rating';
+import googleRating from '../src/content/google-rating.json' with { type: 'json' };
 import testimonials from '../src/content/testimonials.json' with { type: 'json' };
 
 const pages = [
@@ -216,17 +218,31 @@ test('the homepage links to the Kincardine Google reviews without JavaScript', a
   browser,
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.route('https://www.google.com/maps/embed?*', (route) =>
-    route.abort(),
+  const response = await page.goto('/#reviews');
+  expect(response?.headers()['content-security-policy']).not.toContain(
+    'google.com/maps/embed',
   );
-  await page.goto('/#reviews');
   const section = page.getByRole('region', { name: 'What our clients say' });
   const { googleBusiness } = site;
   const link = section.getByRole('link', {
-    name: 'Read our Google reviews',
+    name: googleRating.reviewCount
+      ? `${googleRating.rating.toFixed(1)} out of 5 stars. ${reviewLabel(googleRating.reviewCount)}`
+      : '— No Google reviews yet. View on Google',
   });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href', googleBusiness.reviewsUrl);
+  await expect(section.locator('iframe')).toHaveCount(0);
+  await expect(link.locator('.review-stars svg')).toHaveCount(5);
+  await expect(
+    link.locator('.review-stars svg[fill="currentColor"]'),
+  ).toHaveCount(Math.round(googleRating.rating));
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    const bounds = await link.boundingBox();
+    expect(bounds).toBeTruthy();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+  }
   const destination = new URL(googleBusiness.reviewsUrl);
   expect(destination.origin).toBe('https://www.google.com');
   expect(destination.pathname).toContain('/maps/place/RC+General+Contracting/');
@@ -246,53 +262,75 @@ test('the homepage links to the Kincardine Google reviews without JavaScript', a
   await page.close();
 });
 
-test('the rating comes from the public Google listing at phone and desktop widths', async ({
+test('the rating record must identify the right listing and contain valid figures', () => {
+  for (const bad of [
+    null,
+    { profileId: 'wrong' },
+    { rating: 5.1 },
+    { reviewCount: -1 },
+    { reviewCount: 2.5 },
+    { rating: 0, reviewCount: 1 },
+    { rating: 4, reviewCount: 0 },
+    { checkedOn: 'bogus' },
+    { checkedOn: '2200-01-01' },
+  ]) {
+    expect(
+      isGoogleRating(bad === null ? null : { ...googleRating, ...bad }),
+    ).toBe(false);
+  }
+  expect(isGoogleRating({ ...googleRating, rating: 0, reviewCount: 0 })).toBe(
+    true,
+  );
+  expect(
+    isGoogleRating({ ...googleRating, rating: 4.7, reviewCount: 39 }),
+  ).toBe(true);
+});
+
+test('the star summary refreshes both figures without loading Google Maps', async ({
   page,
 }) => {
-  // Keep CI independent of Maps availability. Check the real frame on release.
-  await page.route('https://www.google.com/maps/embed?*', (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<p>Map loaded</p>' }),
+  await page.route('**/api/google-rating', (route) =>
+    route.fulfill({
+      json: { ...googleRating, rating: 4, reviewCount: 1 },
+    }),
   );
-  const response = await page.goto('/#reviews');
-  const csp = response?.headers()['content-security-policy'];
-  expect(csp).toMatch(
-    /frame-src [^;]*https:\/\/www\.google\.com\/maps\/embed;/,
+  await page.goto('/#reviews');
+  const link = page.locator('#reviews .google-reviews');
+  await expect(link).toHaveAccessibleName(
+    '4.0 out of 5 stars. Read 1 Google review',
   );
-  const section = page.locator('#reviews');
-  const frame = section.locator('iframe');
-  await expect(frame).toHaveAttribute('title', /Google rating, review count/);
-  await expect(frame).toHaveAttribute('loading', 'lazy');
-  const source = new URL((await frame.getAttribute('src')) ?? '');
-  expect(source.origin + source.pathname).toBe(
-    'https://www.google.com/maps/embed',
-  );
-  expect(source.searchParams.get('pb')).toContain(
-    '!1s0x882b9b5483059e9f:0x2631f73b223ebb0!',
-  );
-  await expect(section).not.toContainText(/Read \d+ Google reviews/);
-  await expect(section.locator('.review-score, .review-stars')).toHaveCount(0);
-  await frame.scrollIntoViewIfNeeded();
-  await expect(frame.contentFrame().getByText('Map loaded')).toBeVisible();
-  for (const width of [320, 360, 390, 410, 458, 768, 960, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 850 });
-    const size = await frame.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      const parent = el.parentElement!.getBoundingClientRect();
-      return {
-        layoutWidth: el.clientWidth,
-        visibleWidth: rect.width,
-        visibleHeight: rect.height,
-        containerWidth: parent.width,
-        containerHeight: parent.height,
-        left: rect.left,
-        right: rect.right,
-      };
-    });
-    expect(size.layoutWidth).toBeGreaterThanOrEqual(400);
-    expect(size.left).toBeGreaterThanOrEqual(-0.5);
-    expect(size.right).toBeLessThanOrEqual(width + 0.5);
-    expect(size.visibleWidth).toBeCloseTo(size.containerWidth, 0);
-    expect(size.visibleHeight).toBeCloseTo(size.containerHeight, 0);
+  await expect(
+    link.locator('.review-stars svg[fill="currentColor"]'),
+  ).toHaveCount(4);
+  await expect(page.locator('#reviews iframe')).toHaveCount(0);
+});
+
+test('an invalid listing or an unavailable feed preserves the verified summary', async ({
+  page,
+}) => {
+  for (const status of [200, 503]) {
+    await page.route('**/api/google-rating', (route) =>
+      route.fulfill({
+        status,
+        json: {
+          ...googleRating,
+          profileId: 'wrong',
+          rating: 1,
+          reviewCount: 2,
+        },
+      }),
+    );
+    await Promise.all([
+      page.waitForResponse('**/api/google-rating'),
+      page.goto(`/?case=${status}#reviews`),
+    ]);
+    await expect(page.locator('#reviews [data-score]')).toHaveText(
+      googleRating.reviewCount ? googleRating.rating.toFixed(1) : '—',
+    );
+    await expect(page.locator('#reviews [data-review-label]')).toContainText(
+      reviewLabel(googleRating.reviewCount),
+    );
+    await page.unroute('**/api/google-rating');
   }
 });
 
