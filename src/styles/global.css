@@ -707,7 +707,7 @@ button:disabled {
 .review blockquote {
   margin: 0;
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  line-height: 1.45;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 .review figcaption {
