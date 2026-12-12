@@ -180,7 +180,7 @@ test('a blocked widget script offers retry without exposing contact details', as
     'https://challenges.cloudflare.com/turnstile/v0/api.js*',
     (route) => route.abort(),
   );
-  await page.goto('/');
+  await page.goto('/#contact');
   const section = page.locator('[data-contact-reveal]');
   await expect(section.locator('[data-reveal-retry]')).toBeVisible();
   await expect(section.locator('[data-status]')).toContainText(
@@ -194,7 +194,7 @@ test('a contact API network failure preserves the manual retry', async ({
 }) => {
   await stubRevealWidget(page);
   await page.route('**/api/contact', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/#contact');
   const section = page.locator('[data-contact-reveal]');
   await expect(section.locator('[data-reveal-retry]')).toBeVisible();
   await expect(section.locator('[data-status]')).toContainText(
@@ -289,9 +289,10 @@ test('the rating record must identify the right listing and contain valid figure
 test('the star summary refreshes both figures without loading Google Maps', async ({
   page,
 }) => {
+  const checkedOn = new Date().toISOString().slice(0, 10);
   await page.route('**/api/google-rating', (route) =>
     route.fulfill({
-      json: { ...googleRating, rating: 4, reviewCount: 1 },
+      json: { ...googleRating, rating: 4, reviewCount: 1, checkedOn },
     }),
   );
   await page.goto('/#reviews');
@@ -302,6 +303,10 @@ test('the star summary refreshes both figures without loading Google Maps', asyn
   await expect(
     link.locator('.review-stars svg[fill="currentColor"]'),
   ).toHaveCount(4);
+  await expect(page.locator('.rating-date time')).toHaveAttribute(
+    'datetime',
+    checkedOn,
+  );
   await expect(page.locator('#reviews iframe')).toHaveCount(0);
 });
 
@@ -389,7 +394,7 @@ test('public pages expose the same Ontario coverage without JavaScript', async (
       expect(href).toMatch(/^\/service-areas\/#[a-z-]+$/);
       const section = guide.locator(new URL(href, guide.url()).hash);
       await expect(section.locator('h2')).toHaveText(await link.innerText());
-      await expect(section.getByRole('link')).toHaveAttribute(
+      await expect(section.locator('a[rel=external]')).toHaveAttribute(
         'href',
         /^https:\/\//,
       );
@@ -581,84 +586,117 @@ test('API rejects missing tokens, honeypots and unexpected content types', async
   expect(type.status()).toBe(415);
 });
 
-test('keyboard navigation reaches the skip link and form labels are exposed', async ({
+test('visitors can reach direct contact and social links without a dead form', async ({
   page,
 }) => {
+  await stubRevealWidget(page);
+  await page.route('**/api/contact', (route) =>
+    route.fulfill({ json: syntheticDetails }),
+  );
   await page.goto('/contact/');
   await page.keyboard.press('Tab');
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),
   ).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByLabel('Your name', { exact: true })).toBeVisible();
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('form, [data-form-widget]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('cannot send messages');
+  await expect(page.locator('main a[href^="tel:"]')).toBeVisible();
+  await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
   await expect(
-    page.getByLabel('Your email address', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByLabel('About your project', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.locator('[data-contact-form] [role=status]'),
+    page.locator('[data-contact-reveal] [role=status]'),
   ).toHaveAttribute('aria-live', 'polite');
 });
 
-test('verification failure keeps the enquiry and allows retry', async ({
-  page,
-}) => {
-  await page.goto('/contact/');
-  await page.getByLabel('Your name', { exact: true }).fill('Test visitor');
-  await page
-    .getByLabel('Your email address', { exact: true })
-    .fill('visitor@example.test');
-  await page
-    .getByLabel('About your project', { exact: true })
-    .fill('Test enquiry with an accessible entrance.');
-  await page.locator('[data-form-widget]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-contact-form] [role=status]')).toContainText(
-    'Verification complete',
-    { timeout: 30_000 },
-  );
-  await page.route('**/api/submit', (route) =>
-    route.fulfill({
-      status: 400,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        ok: false,
-        message:
-          'Verification expired or was already used. Please verify again and retry.',
-      }),
-    }),
-  );
-  await page.getByRole('button', { name: 'Send enquiry', exact: true }).click();
-  await expect(page.locator('[data-contact-form] [role=status]')).toContainText(
-    'Verification expired',
-  );
-  await expect(page.getByLabel('Your name', { exact: true })).toHaveValue(
-    'Test visitor',
-  );
-  await expect(
-    page.getByLabel('About your project', { exact: true }),
-  ).toHaveValue('Test enquiry with an accessible entrance.');
-  await page.getByRole('button', { name: 'Retry verification' }).press('Enter');
-  await expect(page.locator('[data-contact-form] [role=status]')).toContainText(
-    'Verification complete',
-    { timeout: 30_000 },
-  );
-  await expect(
-    page.getByRole('button', { name: 'Send enquiry', exact: true }),
-  ).toBeFocused();
-});
-
-test('no-JavaScript visitors have working social fallbacks', async ({
+test('no-JavaScript visitors have working social fallbacks on both pages', async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://localhost:8797/contact/');
-  await expect(page.locator('noscript').first()).toBeVisible();
-  await expect(page.locator('a[href*="facebook.com"]').first()).toBeVisible();
-  await expect(page.locator('a[href*="instagram.com"]').first()).toBeVisible();
+  for (const path of ['/', '/contact/']) {
+    await page.goto(path);
+    await expect(page.locator('noscript').first()).toBeVisible();
+    await expect(page.locator('#contact-alternatives a')).toHaveCount(2);
+    for (const { label, href } of site.socials)
+      await expect(
+        page
+          .locator('#contact-alternatives')
+          .getByRole('link', { name: label }),
+      ).toHaveAttribute('href', href);
+    await expect(page.locator('main form')).toHaveCount(0);
+  }
   await context.close();
+});
+
+test('all local answers and project links resolve without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  const targets = new Map<string, string[]>();
+  const links: string[] = [];
+  for (const { path } of pages) {
+    await page.goto(path);
+    targets.set(
+      path,
+      await page
+        .locator('[id]')
+        .evaluateAll((nodes) => nodes.map((node) => node.id)),
+    );
+    const hrefs = await page
+      .locator('a[href]')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')!));
+    links.push(
+      ...hrefs
+        .filter((h) => h.startsWith('#') || h.startsWith('/'))
+        .map((h) => new URL(h, page.url()).href),
+    );
+    if (path === '/services/') {
+      await expect(page.locator('#kincardine-kitchen img')).toHaveAttribute(
+        'alt',
+        /Kincardine/,
+      );
+      await expect(page.locator('.service-list article h4')).toHaveCount(3);
+      await expect(page.locator('#kincardine-kitchen a')).toHaveAttribute(
+        'href',
+        '/service-areas/#kincardine',
+      );
+    }
+    if (path === '/service-areas/') {
+      await expect(page.locator('.area-guide h3')).toHaveCount(5);
+      for (const group of site.areas.groups)
+        await expect(
+          page.locator(
+            '#' + group.id + ' a[href="/services/#' + group.service + '"]',
+          ),
+        ).toHaveCount(1);
+    }
+  }
+  for (const link of links) {
+    const { pathname, hash } = new URL(link);
+    if (pathname.startsWith('/_assets/')) {
+      const asset = await page.request.get(link);
+      expect(asset.status()).toBe(200);
+      expect(asset.headers()['content-type']).toMatch(/^image\//);
+      continue;
+    }
+    expect(targets.has(pathname), link).toBe(true);
+    if (hash) expect(targets.get(pathname), link).toContain(hash.slice(1));
+  }
+  await page.close();
+});
+
+test('error aliases send a real 404 and the branded error page', async ({
+  request,
+}) => {
+  for (const path of ['/404', '/404/', '/404.html', '/unknown-rcgc-page/']) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(404);
+    expect(await response.text()).toContain('noindex');
+    expect(response.headers()['content-security-policy']).toContain(
+      "default-src 'self'",
+    );
+  }
 });
 
 test('synthetic contact secrets are absent from all built files', async () => {

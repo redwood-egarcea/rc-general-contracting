@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import framing from '../assets/framing.jpg';
 import kitchen from '../assets/kitchen.jpg';
+import project from '../content/project.json';
 import { site } from '../lib/site';
 ---
 
@@ -34,15 +35,21 @@ import { site } from '../lib/site';
     ))}
   </div>
 </section>
-<div class="wrap complete-work">
+<figure class="wrap complete-work">
   <Picture
     src={kitchen}
     formats={['avif', 'webp']}
-    alt={site.images.kitchen}
+    fallbackFormat="jpeg"
+    alt={project.alt}
     width={1688}
     height={1126}
     widths={[360, 720, 1080, 1688]}
     sizes="(max-width:767px) calc(100vw - 48px), min(1440px, calc(100vw - 96px))"
     loading="lazy"
   />
-</div>
+  <figcaption>
+    <a class="local-guide" href="/services/#kincardine-kitchen">
+      {project.link}
+    </a>
+  </figcaption>
+</figure>

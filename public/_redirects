@@ -1,4 +1,8 @@
 # Generated from docs/url-map.json
+/index.html / 301
+/services/index.html /services/ 301
+/service-areas/index.html /service-areas/ 301
+/contact/index.html /contact/ 301
 /services /services/ 301
 /service-areas /service-areas/ 301
 /contact /contact/ 301

@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import framing from '../assets/framing.jpg';
 import rendering from '../assets/rendering.png';
+import kitchen from '../assets/kitchen.jpg';
+import project from '../content/project.json';
 import { site } from '../lib/site';
 const services = (await getCollection('services')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -40,6 +42,7 @@ const fullFraming = await getImage({
       {services.map(({ id, data }) => (
         <a href={`#${id}`}>{data.title}</a>
       ))}
+      <a href="#kincardine-kitchen">{project.title}</a>
     </nav>
     <div class="service-list">
       {services.map(({ id, data }) => (
@@ -51,6 +54,11 @@ const fullFraming = await getImage({
               <li>{item}</li>
             ))}
           </ul>
+          <h4>{data.question}</h4>
+          <p>{data.answer}</p>
+          <a class="local-guide" href={`/service-areas/#${data.area}`}>
+            {data.areaLink}
+          </a>
           {id === 'design-planning' && (
             <figure>
               <Picture
@@ -58,10 +66,10 @@ const fullFraming = await getImage({
                 formats={['avif', 'webp']}
                 fallbackFormat="jpeg"
                 alt={site.images.rendering}
-                width={724}
-                height={543}
-                widths={[360, 720]}
-                sizes="(max-width:767px) calc(100vw - 48px), 60vw"
+                width={960}
+                height={720}
+                widths={[360, 720, 960, 1448]}
+                sizes="(max-width:767px) calc(100vw - 48px), min(920px, 62vw)"
                 loading="lazy"
               />
               <figcaption>{site.images.renderingCaption}</figcaption>
@@ -69,6 +77,28 @@ const fullFraming = await getImage({
           )}
         </article>
       ))}
+      <article id="kincardine-kitchen">
+        <h3>{project.title}</h3>
+        <p>{project.intro}</p>
+        <figure>
+          <Picture
+            src={kitchen}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            alt={project.alt}
+            width={1080}
+            height={720}
+            widths={[360, 720, 1080, 1440, 1688]}
+            sizes="(max-width:767px) calc(100vw - 48px), min(920px, 62vw)"
+            loading="lazy"
+          />
+          <figcaption>{project.caption}</figcaption>
+        </figure>
+        <p>{project.detail}</p>
+        <a href="/service-areas/#kincardine" class="local-guide">
+          {project.areaLink}
+        </a>
+      </article>
       <p>{site.services.scopeNote}</p>
       <a class="button" href="/contact/">
         {site.enquiry}

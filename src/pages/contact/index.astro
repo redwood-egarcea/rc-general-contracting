@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import ContactForm from '../../components/ContactForm.astro';
 import ContactReveal from '../../components/ContactReveal.astro';
 import ContactFallback from '../../components/ContactFallback.astro';
 import AreaSummary from '../../components/AreaSummary.astro';
@@ -17,12 +16,11 @@ import { site } from '../../lib/site';
     alternative={{ href: '#direct-heading', label: site.contact.directHeading }}
   />
   <div class="contact-layout wrap">
-    <aside class="contact-options">
+    <div class="contact-options">
       <ContactReveal id="direct" />
       <ContactFallback />
-      <AreaSummary compact />
-    </aside>
-    <ContactForm />
+    </div>
+    <AreaSummary compact />
   </div>
   <ContactScripts />
 </Base>

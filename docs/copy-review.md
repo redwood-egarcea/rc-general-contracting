@@ -1,5 +1,15 @@
 # Copy review
 
+## 12 December 2026 release
+
+The owner requested the SEO and answer engine changes and confirmed Kincardine for the featured kitchen. The editable [project description](../src/content/project.json) describes the photographed layout and the walking space between the island and dining area. No cost, construction date, client identity, before condition or performance claim was supplied. The separate framing photo and rendering do not document this kitchen.
+
+The Humanizer review kept questions in the language of prospective customers. The service answers use the approved scope, existing trade practices and five municipal resources. The titles distinguish contractor, service, area and contact intent. The company history connects the original name to the current Kincardine business. Client quotations and the legal footer remain unchanged.
+
+The contact page now omits the unavailable form. Phone and email still require verification. The homepage and contact page link to the approved social accounts independently of JavaScript. The Google aggregate includes its verification date and is separated from selected testimonials.
+
+## Original review
+
 The complete draft is ready for owner review. This is not approval to deploy or a claim that the final quality gates have passed. Email-provider selection and a verified sender are still required; a valid form currently returns an honest delivery-unavailable response.
 
 Read the site in the local built Worker preview, or review [all proposed public copy](copy-for-review.md). Authoritative content files are `src/content/site.json`, `services.json`, `testimonials.json` and `messages.json`. The unchanged fact source remains in the ignored `docs/source-copy/home.md` archive.

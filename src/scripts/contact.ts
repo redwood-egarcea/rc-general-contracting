@@ -289,7 +289,7 @@ function initializeReveal(root: HTMLElement) {
     // A stalled widget must not leave visitors waiting indefinitely.
     const timeout = window.setTimeout(
       () => widgetFailed(messages.tokenUnavailable),
-      30_000,
+      12_000,
     );
     const reveal = async (token: string) => {
       // One token is consumed once to return both details. Ignore late callbacks.
@@ -357,13 +357,26 @@ function initializeReveal(root: HTMLElement) {
   retry.addEventListener('click', () => {
     void start(false);
   });
-  void start(true);
+  // The homepage contact section is several screens below the hero.
+  // Begin verification just before it enters view, including anchor visits.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void start(true);
+    },
+    { rootMargin: '600px' },
+  );
+  observer.observe(root);
 }
 
-export function initContactFlows() {
+export function initContactForms() {
   document
     .querySelectorAll<HTMLFormElement>('[data-contact-form]')
     .forEach(initializeForm);
+}
+
+export function initContactFlows() {
   document
     .querySelectorAll<HTMLElement>('[data-contact-reveal]')
     .forEach(initializeReveal);

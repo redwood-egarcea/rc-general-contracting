@@ -1,5 +1,9 @@
 {
   "name": "RC General Contracting Inc",
+  "alternateNames": [
+    "RC General Contracting",
+    "Royal City General Contracting Inc"
+  ],
   "founder": "Joshua Newbigging",
   "foundingDate": "2017",
   "googleBusiness": {
@@ -26,44 +30,45 @@
   ],
   "enquiry": "Tell us about your project",
   "home": {
-    "title": "General contractor in Kincardine, ON | RC General Contracting Inc",
+    "title": "General contractor in Kincardine | RC General Contracting",
     "description": "RC General Contracting Inc builds and renovates homes and commercial spaces in Kincardine, Saugeen Shores and Huron County, Ontario.",
     "heading": "Design, renovate, build.",
-    "intro": "Based in Kincardine, Ontario, we build and renovate homes and commercial spaces.",
+    "intro": "Based in Kincardine, Ontario, RC General Contracting Inc builds and renovates homes and commercial spaces.",
     "servicesHeading": "Design and construction, together",
     "servicesIntro": "We offer complete construction services for residential and commercial projects, from drawings and permits to renovations, new builds and finishing work.",
     "servicesLink": "Explore our services",
     "aboutHeading": "About RC General Contracting Inc",
     "about": [
-      "Joshua Newbigging founded the company in Guelph, Ontario, as Royal City General Contracting INC in 2017. The company relocated to Kincardine, Ontario, in 2026.",
+      "Joshua Newbigging founded Royal City General Contracting Inc in Guelph in 2017. The company moved to Kincardine, Ontario, in 2026 and now operates as RC General Contracting Inc.",
       "Joshua has almost two decades of construction experience. He is a fully certified Red Seal carpenter, licensed to work across Canada. RC General Contracting Inc is fully licensed, insured and incorporated.",
       "We only hire experienced professionals who are fully trained in the latest and best techniques to complete your projects."
     ],
     "practiceHeading": "How we work",
     "practice": [
       "We work with you throughout the project so you stay informed and involved. We aim to make remodelling as painless as possible, with clean work sites, floor protection and barriers to contain dust and mess.",
-      "We perform most tasks in-house. For work we cannot legally complete ourselves, such as plumbing and electrical, we bring in trusted, fully licensed professionals. We are almost never held up by a trade and can maintain quality control so your project runs smoothly, is done properly and looks good."
+      "We handle most of the work ourselves and bring in licensed tradespeople for plumbing and electrical work. That helps us check the work as it progresses and avoid delays between trades."
     ],
     "reviewsHeading": "What our clients say",
     "contactHeading": "Tell us about your project",
-    "contactIntro": "Planning a renovation or a new build? Get in touch to discuss the work.",
-    "contactLink": "Contact us"
+    "contactIntro": "Tell us where the property is and what you’d like to build or change.",
+    "contactLink": "Contact us",
+    "reviewsIntro": "Selected client testimonials"
   },
   "services": {
-    "title": "Construction in Kincardine & Saugeen Shores | RC General Contracting Inc",
+    "title": "Renovations & new builds in Kincardine | RC General Contracting",
     "description": "Planning a renovation or new build in Kincardine, Port Elgin or Southampton? We handle design, permits, construction and finishing work.",
-    "heading": "Renovations, new builds and the work in between",
-    "intro": "We work with homeowners and businesses in Kincardine, Saugeen Shores and Huron County. Our construction services include design, engineering and permits.",
+    "heading": "Renovations and new builds",
+    "intro": "RC General Contracting Inc builds and renovates homes and commercial spaces in Kincardine, Saugeen Shores and Huron County.",
     "sectionHeading": "From drawings to finishing work",
     "scopeNote": "Our services are not limited to this list. Tell us what you have in mind.",
     "indexLabel": "Service categories",
     "fullPhoto": "View the complete construction photo"
   },
   "areas": {
-    "title": "Ontario contractor service areas | RC General Contracting Inc",
+    "title": "Where we build | Kincardine, Saugeen Shores & Huron County",
     "description": "Building or renovating in Tiverton, Inverhuron, Ripley, Point Clark or Paisley? Check our Ontario service areas and find local permit guides.",
-    "heading": "Where we build and renovate in Ontario",
-    "intro": "We’re a general contractor based in Kincardine. We design, build and renovate homes and commercial spaces in these Ontario communities.",
+    "heading": "Where does RC General Contracting work?",
+    "intro": "We’re based in Kincardine, Ontario. We build and renovate homes and commercial spaces in Kincardine, Saugeen Shores, Huron County and the communities listed below.",
     "summaryHeading": "Our Ontario service areas",
     "summaryIntro": "Choose your community to find local building information for your renovation or new build.",
     "planningHeading": "Planning your project",
@@ -72,38 +77,58 @@
       {
         "id": "kincardine",
         "places": ["Kincardine", "Tiverton", "Inverhuron"],
-        "text": "Planning a new home? We can help with drawings, 3D renderings and permits. The Municipality of Kincardine explains which site plans and approvals you may need.",
+        "text": "RC General Contracting Inc helps homeowners in Kincardine and Tiverton with drawings, 3D renderings, engineering and permits. Tell us about the property and the rooms you need, even if you don’t have drawings yet.",
         "label": "Kincardine building permits",
-        "href": "https://www.kincardine.ca/big/building-and-renovating/building-permits/"
+        "href": "https://www.kincardine.ca/big/building-and-renovating/building-permits/",
+        "question": "Can you help me plan a new home in Kincardine or Tiverton?",
+        "context": "We also renovate homes in Inverhuron. Share what you want to change and any plans you already have. The Municipality of Kincardine lists the site plans and approvals you may need.",
+        "service": "design-planning",
+        "serviceLink": "How we plan a build"
       },
       {
         "id": "saugeen-shores",
         "places": ["Saugeen Shores"],
         "includes": ["Port Elgin", "Southampton"],
-        "text": "We renovate homes and commercial spaces across Saugeen Shores. If your property is in downtown Port Elgin or Southampton, check the town’s renovation permit fee policy.",
+        "text": "RC General Contracting Inc renovates commercial spaces and homes in Saugeen Shores, including Port Elgin and Southampton. Tell us how you use the space and what needs to change.",
         "label": "Saugeen Shores building permits and fees",
-        "href": "https://www.saugeenshores.ca/town-hall/applications-licences-and-permits/building-permits/"
+        "href": "https://www.saugeenshores.ca/town-hall/applications-licences-and-permits/building-permits/",
+        "question": "Do you renovate commercial spaces in Saugeen Shores?",
+        "context": "For a kitchen renovation in Port Elgin, we can help with cabinetry, flooring, tile and trim. If your property is in downtown Port Elgin or Southampton, check the town’s current renovation permit fee policy.",
+        "service": "renovations-new-builds",
+        "serviceLink": "Home and commercial renovations"
       },
       {
         "id": "ripley-point-clark",
         "places": ["Ripley", "Point Clark"],
-        "text": "We build decks and take on home renovations in both communities. The Township of Huron-Kinloss lists the plans to include with each type of permit application.",
+        "text": "We build decks in Ripley and Point Clark, either on their own or as part of a home renovation. Tell us where the deck will go, its approximate size and how you want to use it.",
         "label": "Huron-Kinloss permit checklists",
-        "href": "https://www.huronkinloss.com/build-invest-and-grow/building-services/permits-inspections-and-fees/"
+        "href": "https://www.huronkinloss.com/build-invest-and-grow/building-services/permits-inspections-and-fees/",
+        "question": "What do you need to know about a new deck?",
+        "context": "Send any drawings you have. The Township of Huron-Kinloss lists the plans to include with a permit application.",
+        "service": "construction-finishing",
+        "serviceLink": "Decks and other outdoor work"
       },
       {
         "id": "paisley",
         "places": ["Paisley"],
-        "text": "For a home renovation in Paisley, we can work with you on the layout and finishes. Arran-Elderslie offers residential building guides and appointments with its building department.",
+        "text": "Yes. For a home renovation in Paisley, we can plan the layout with you before you choose finishes. In a kitchen, for example, the position of the sink and appliances affects where cabinets and work surfaces fit.",
         "label": "Arran-Elderslie building guides",
-        "href": "https://www.arran-elderslie.ca/building-and-economic-development/building-services/"
+        "href": "https://www.arran-elderslie.ca/building-and-economic-development/building-services/",
+        "question": "Can you help with a new layout and finishes in Paisley?",
+        "context": "Arran-Elderslie offers residential building guides and appointments with its building department.",
+        "service": "construction-finishing",
+        "serviceLink": "Cabinetry, flooring and other finishes"
       },
       {
         "id": "huron-county",
         "places": ["Huron County"],
-        "text": "When you contact us about a renovation or new build, tell us which of Huron County’s nine municipalities the property is in. The county directory links to each municipality.",
+        "text": "RC General Contracting Inc handles renovations and new builds in Huron County. Tell us which municipality the property is in, what you’d like to build and whether you have drawings.",
         "label": "Find your municipality in Huron County",
-        "href": "https://www.huroncounty.ca/explore/"
+        "href": "https://www.huroncounty.ca/explore/",
+        "question": "Where do I start with a project in Huron County?",
+        "context": "The county directory links to all nine municipalities so you can find local building information for your property.",
+        "service": "renovations-new-builds",
+        "serviceLink": "Planning a renovation or new build"
       }
     ]
   },
@@ -111,7 +136,7 @@
     "title": "Contact RC General Contracting Inc | Kincardine, ON",
     "description": "Call or email RC General Contracting Inc in Kincardine, Ontario to discuss a renovation or new build. Check which communities we serve.",
     "heading": "Tell us about your project",
-    "intro": "Call or email our Kincardine team. Tell us what you’d like to build or renovate and which community the property is in.",
+    "intro": "Call or email our Kincardine team. Tell us where the property is, what you’d like to build or change and whether you have drawings.",
     "directHeading": "Contact us directly",
     "formHeading": "Send an enquiry",
     "requiredHint": "All three fields are required.",
@@ -125,9 +150,9 @@
     "submit": "Send enquiry",
     "honeypotLabel": "Leave this field empty",
     "notice": "This form uses Cloudflare Turnstile to help prevent spam. JavaScript is required.",
-    "fallbackHeading": "Another way to get in touch",
-    "fallback": "You can also contact us on Facebook or Instagram.",
-    "noscript": "The protected form and contact details need JavaScript. Use the social links below to get in touch without it.",
+    "fallbackHeading": "Message us on social media",
+    "fallback": "You can also reach us on Facebook or Instagram.",
+    "noscript": "Turn on JavaScript to see our phone number and email, or contact us on social media.",
     "deliveryNotice": "This form cannot send messages yet.",
     "deliveryAlternative": "Use our direct contact options"
   },

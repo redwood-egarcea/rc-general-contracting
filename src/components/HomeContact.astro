@@ -2,6 +2,7 @@
 import { site } from '../lib/site';
 import ContactReveal from './ContactReveal.astro';
 import ContactScripts from './ContactScripts.astro';
+import ContactFallback from './ContactFallback.astro';
 ---
 
 <section
@@ -17,5 +18,6 @@ import ContactScripts from './ContactScripts.astro';
 </section>
 <div class="wrap home-direct-contact">
   <ContactReveal id="home-direct" />
+  <ContactFallback />
 </div>
 <ContactScripts />

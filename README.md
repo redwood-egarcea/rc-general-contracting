@@ -2,7 +2,7 @@
 
 Astro 7 with strict TypeScript, plain CSS, static pages and Cloudflare Workers API routes. The public pages cover home, services, service areas and contact, with a separate 404 page. The site is live at [rcgcinc.ca](https://rcgcinc.ca). See [deployment history](docs/quality.md) and the [local SEO review](docs/local-seo-review.md) for the differences between the live site and the December build.
 
-The production site runs in the business Cloudflare account on Worker Custom Domains. HTTP and `www.rcgcinc.ca` redirect to `https://rcgcinc.ca`, preserving paths and query strings. The earlier workers.dev preview remains in its original account. Email sending awaits the owner's provider selection and verified sender. The contact page displays this limitation and links to direct contact options. Until delivery is configured, valid submissions return a clear 503 failure and preserve the visitor's text. Both email and phone reveal were verified on the new live domain with production Turnstile. No real email has been sent.
+The production site runs in the business Cloudflare account on Worker Custom Domains. HTTP and `www.rcgcinc.ca` redirect to `https://rcgcinc.ca`, preserving paths and query strings. The earlier workers.dev preview remains in its original account. Email sending awaits the owner's provider selection and verified sender. The contact page and homepage offer direct phone, email and social links. The form stays off both pages until verified email delivery works. Its retained handler returns 503 after validation so older copies cannot indicate a false success. Both email and phone reveal were verified on the new live domain with production Turnstile. No real email has been sent.
 
 ## Local setup
 
@@ -40,9 +40,10 @@ npm run build
 ## Editing content
 
 - `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts. Edit `areas.groups` to change the public guide, service-area links and contractor markup together. Keep group IDs stable for existing links.
-- `src/content/services.json`: service collection, validated by Zod.
+- `src/content/services.json` contains the service scope, questions and local links, validated by Zod.
+- [Kincardine kitchen project](src/content/project.json) contains the editable project story, caption, alt text and link labels. Keep location details consistent across the story and the area guide.
 - `src/content/testimonials.json`: exact source testimonials, names, dates and ratings. Preserve quotations unless the owner approves a change.
-- The homepage displays the Google rating as five stars beside the reviews link. It renders the last release's verified figures in HTML, then requests `/api/google-rating` on load. The Worker reads the latest validated [rating record](src/content/google-rating.json) from the protected `main` branch. If a request fails, the HTML and reviews link remain usable. The link title includes the observation date. Visitors make no request to Google Maps unless they follow the link.
+- The homepage displays the Google rating as five stars beside the reviews link. It renders the last release's verified figures in HTML, then requests `/api/google-rating` on load. The Worker reads the latest validated [rating record](src/content/google-rating.json) from the protected `main` branch. If a request fails, the HTML and reviews link remain usable. The visible verification date, link title, rating and count refresh together. Visitors make no request to Google Maps unless they follow the link.
 - `src/content/messages.json`: form and contact-reveal states, validation and errors.
 - `src/assets/`: approved original company imagery, processed through Astro Image/Picture.
 - `src/styles/global.css`: selected light/dark tokens, layout and interaction styling.
@@ -55,7 +56,7 @@ The workflow uses Node 24 and pins GitHub’s official actions to release commit
 
 The scheduled local Codex check reads the overall rating and total number of reviews on the [Kincardine Google Business Profile](https://www.google.com/maps?cid=172015792540609456). It runs on the owner's Mac while Codex is available. It does not collect reviewer names or text. No Google Cloud billing or API key is configured.
 
-When Google shows different figures, run `node scripts/record-google-rating.mjs <rating> <review-count>` on a branch based on current `main`. This changes only `src/content/google-rating.json`. Merge the data-only pull request after the required quality check passes. Run `node scripts/check-google-rating.mjs` to verify that the live Worker read the published record. Confirm both figures on [the public feed](https://rcgcinc.ca/api/google-rating) and [the homepage](https://rcgcinc.ca/#reviews) after the caches refresh. No Worker deployment is needed for a data-only update. Keep the previous figures if the listing or either figure cannot be verified. When the figures have not changed, the script leaves the file and observation date untouched.
+When Google shows different figures, run `node scripts/record-google-rating.mjs <rating> <review-count>` on a branch based on current `main`. This changes only `src/content/google-rating.json`. Merge the data-only pull request after the required quality check passes. Run `node scripts/check-google-rating.mjs` to verify that the live Worker read the published record. Confirm both figures on [the public feed](https://rcgcinc.ca/api/google-rating) and [the homepage](https://rcgcinc.ca/#reviews) after the caches refresh. No Worker deployment is needed for a data-only update. Keep the previous figures if the listing or either figure cannot be verified. If Google is unchanged, still run the live check and inspect the rendered stars and count. Report a mismatch or a release fallback even when the figures match. The record script leaves unchanged data and its original observation date untouched.
 
 ## Adding a page
 
@@ -90,11 +91,11 @@ Rotate widget keys through Cloudflare's supported rotation flow, update Worker/B
 
 The API limits are 20 requests/minute/IP overall and 3 submissions/minute/IP, per Cloudflare location. All responses use `no-store`. Form bodies are capped at 32 KiB; reveal bodies at 4 KiB. Production verification checks success, exact hostname and action. The narrow local-only dummy-key exception is documented in [docs/decisions.md](docs/decisions.md).
 
-Direct contact details are checked automatically when the home or contact page loads. The Non-Interactive reveal widget stays out of view during this attempt. One verified request returns both email and phone; neither value is embedded in the page or bundle. A failed or stalled attempt shows “Verify with Cloudflare Turnstile” for a fresh, visible retry. Automatic completion never moves keyboard focus. Visitors without JavaScript retain the social contact links.
+Direct contact details are checked automatically as the contact section approaches the viewport. This avoids downloading a challenge on the homepage before the visitor reaches the contact section. The Non-Interactive reveal widget stays out of view during this attempt. One verified request returns both email and phone; neither value is embedded in the page or bundle. A failed or stalled attempt shows “Verify with Cloudflare Turnstile” for a fresh, visible retry. Automatic completion never moves keyboard focus. Visitors without JavaScript retain the social contact links.
 
 ## Remaining release work
 
-1. Complete delivery-provider setup, implement sending, and verify a real enquiry end to end.
+1. Complete delivery-provider setup, implement sending, and verify an approved test reaches the intended inbox and can receive replies. Only then restore ContactForm, retire its delivery warning and verify keyboard, failure and success paths.
 2. Complete the remaining Phase 6 checks documented in [docs/quality.md](docs/quality.md), including the actual screen-reader walkthrough and successful email-submission coverage.
 3. Connect Workers Builds and configure production/preview settings and secrets. The current deployment was published with Wrangler after GitHub CI passed.
 4. Owner reviews the site on the new custom domain. The requested account/domain migration is complete; remaining features are tracked separately.
@@ -115,7 +116,7 @@ Source: https://github.com/redwood-egarcea/rc-general-contracting. The owner app
 
 The live host is `https://rcgcinc.ca`. Production Turnstile widgets, Worker secrets and Cloudflare Web Analytics belong to the business account. The Worker Custom Domains and canonical redirect are configured; the existing email DNS records were preserved. Cloudflare's dashboard reports that Email Sending requires a Workers Paid plan. A sending provider and verified sender still need to be configured.
 
-The post-build script removes credential files copied by the adapter. Use `node scripts/preview-test.mjs` for a local preview with synthetic credentials. Keep real values in Worker secrets only. Workers Builds integration and secret mirroring remain pending; GitHub CI currently checks changes but does not publish them to Cloudflare.
+The post-build script removes credential files copied by the adapter. Astro uses Sharp for static images and a separate passthrough service for the Worker. Every build verifies decoded formats and declared widths. After deployment, run `node scripts/check-images.mjs --live` against that production build to compare all hosted images and response types. Error page aliases run through `src/worker.ts` to return the branded page with HTTP 404. Use `node scripts/preview-test.mjs` for a local preview with synthetic credentials. Keep real values in Worker secrets only. Workers Builds integration and secret mirroring remain pending; GitHub CI currently checks changes but does not publish them to Cloudflare.
 
 For production updates, use the `rcgcinc` Wrangler profile and run from the repository root after the PR and required checks pass:
 

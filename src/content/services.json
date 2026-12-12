@@ -4,32 +4,40 @@
     "order": 1,
     "title": "Design and planning",
     "description": "We work with you on drawings, designs and 3D renderings to develop your vision. Our design services include engineering and permits.",
-    "detail": "We work with you on drawings and 3D renderings so you can see how a space will look before construction starts. Our design work also covers engineering and permits.",
+    "detail": "We start with the property and how you want to use the space. Drawings give us a layout to review together. A 3D rendering helps you see how the room will look before construction starts.",
     "items": [
       "Drawings and designs",
       "3D renderings",
       "Engineering and permits"
-    ]
+    ],
+    "question": "Do I need drawings before I call?",
+    "answer": "No. Tell us where the property is and what you want to change. If you have plans or a permit application underway, share those too. Our design work includes engineering and permits.",
+    "area": "kincardine",
+    "areaLink": "Planning a project in Kincardine, Tiverton or Inverhuron"
   },
   {
     "id": "renovations-new-builds",
     "order": 2,
     "title": "Renovations and new builds",
     "description": "We provide turnkey renovations, large or small, and new builds for residential and commercial clients.",
-    "detail": "We handle renovations of all sizes, from a single room to a full remodel. For a new home or commercial building, we can take the project from drawings through construction and finishing.",
+    "detail": "We renovate individual rooms, remodel entire homes and work on commercial spaces. For a new home or commercial building, we can take your project from drawings through construction and finishing.",
     "items": [
       "Residential construction",
       "Commercial construction",
       "Turnkey renovations",
       "New builds"
-    ]
+    ],
+    "question": "Who handles the work on site?",
+    "answer": "Our team handles most of the work. We bring in licensed tradespeople for plumbing and electrical work. During a renovation, we protect floors and put up barriers to keep dust out of the rest of the building.",
+    "area": "saugeen-shores",
+    "areaLink": "Renovating in Port Elgin or Southampton"
   },
   {
     "id": "construction-finishing",
     "order": 3,
     "title": "Construction and finishing",
     "description": "Our work includes the structure, surfaces and details that bring a space together.",
-    "detail": "If you’re renovating a kitchen, the work might include new flooring, tile, trim and cabinetry. We also take on framing, drywall and outdoor projects such as decks and fences.",
+    "detail": "We take on framing, drywall and waterproofing, as well as outdoor work such as decks and fences. Inside, we install flooring, tile, trim and cabinetry and paint the finished space.",
     "groupedItems": [
       "Framing and drywall",
       "Flooring, tiling and waterproofing",
@@ -46,6 +54,10 @@
       "Painting",
       "Trim",
       "Cabinetry"
-    ]
+    ],
+    "question": "What can a kitchen renovation include?",
+    "answer": "We can help you plan the layout and choose finishes. Start by telling us what you want to keep, where you need more storage and how you use the kitchen.",
+    "area": "ripley-point-clark",
+    "areaLink": "Planning a deck in Ripley or Point Clark"
   }
 ]
