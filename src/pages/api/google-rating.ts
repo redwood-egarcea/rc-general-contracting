@@ -16,7 +16,8 @@ export const GET: APIRoute = async () => {
         cacheEverything: true,
         cacheTtlByStatus: { '200': 300, '400-599': 0 },
       },
-      redirect: 'error',
+      // A redirect is returned as a non-OK response and never followed.
+      redirect: 'manual',
       signal: AbortSignal.timeout(3500),
     });
     if (upstream.ok) {
