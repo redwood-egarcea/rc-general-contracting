@@ -1,19 +1,40 @@
 ---
 import { areaGroups, site } from '../lib/site';
+import project from '../content/project.json';
 ---
 
 <div class="area-guide wrap">
-  {areaGroups.map(({ id, heading, text, label, href }) => (
-    <section id={id} class="area-columns">
-      <h2>{heading}</h2>
-      <div>
-        <p>{text}</p>
-        <a class="text-link" href={href} rel="external">
-          {label}
-        </a>
-      </div>
-    </section>
-  ))}
+  {areaGroups.map(
+    ({
+      id,
+      heading,
+      question,
+      text,
+      context,
+      service,
+      serviceLink,
+      label,
+      href,
+    }) => (
+      <section id={id} class="area-columns">
+        <h2>{heading}</h2>
+        <div>
+          <h3>{question}</h3>
+          <p>{text}</p>
+          <p>{context}</p>
+          <div class="related-links">
+            <a href={`/services/#${service}`}>{serviceLink}</a>
+            {id === 'kincardine' && (
+              <a href="/services/#kincardine-kitchen">{project.link}</a>
+            )}
+            <a class="text-link" href={href} rel="external">
+              {label}
+            </a>
+          </div>
+        </div>
+      </section>
+    ),
+  )}
   <section class="area-columns">
     <h2>{site.areas.planningHeading}</h2>
     <div>

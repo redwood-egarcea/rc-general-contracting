@@ -154,3 +154,9 @@ Automatic completion leaves focus alone. A keyboard-triggered retry moves focus 
 ## Ontario service areas, 2026-12-11
 
 The owner supplied ten service areas, recorded in [PRODUCT.md](../PRODUCT.md). One guide at `/service-areas/` groups communities by the municipal resources useful to owners planning construction. The service area list and the contractor's structured data come from the same source. The former review-source link no longer resolves, so the historical rating and attribution remain as text. The [review](local-seo-review.md) distinguishes the live baseline, changes tested locally and remaining work in external accounts.
+
+## 12 December 2026 audit implementation
+
+The owner requested the audit fixes and deployment. The disabled form is withheld from the page while delivery is unconfigured. Its source and server checks remain available for setup. Both contact sections keep verified direct contacts and always-visible social links. The existing four URLs and ten service areas remain the canonical set. The Kincardine kitchen is a section of Services, linked from the homepage and guide.
+
+The build now uses an explicit Sharp image service for static assets. A clean trial with the previous compile setting reproduced identical source bytes under different extensions. The new path prevents reuse of those responses from immutable caches. The build checks decoded pictures and the release check compares the live bytes. Explicit error aliases preserve the static error document with HTTP 404.

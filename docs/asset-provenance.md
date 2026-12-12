@@ -9,7 +9,7 @@ The owner confirmed that the images displayed on the source site depict company 
 | `src/assets/rendering.png` | `old-site/assets/bcc6fbac245a-kitchen-3d` | Design rendering, labelled as such. |
 | `src/assets/framing.jpg` | `old-site/assets/58ba8f894227-construction-site` | Interior framing during construction. |
 
-Original URLs and archive hashes are in `docs/assets.md`. The images are not asserted to depict a single project. No project name, location, client, or date has been supplied.
+Original URLs and archive hashes are in `docs/assets.md`. The images are not asserted to depict a single project. On 12 December 2026 the owner confirmed Kincardine as the location for the featured kitchen. No client, date or formal project name was supplied.
 
 The owner requested a minimalist RC logo and then approved its use on the website. The earlier roof/tree/RC artwork is retained as `src/assets/logo.jpg`, with the original archive at `old-site/assets/21687d531dd1-horizontal`. The approved new mark is the only generated image shipped; all project photography remains original company work.
 

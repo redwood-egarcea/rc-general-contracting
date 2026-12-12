@@ -20,11 +20,12 @@ const services = (await getCollection('services')).sort(
         <Picture
           src={rendering}
           formats={['avif', 'webp']}
+          fallbackFormat="jpeg"
           alt={site.images.rendering}
           width={724}
           height={543}
-          widths={[360, 720]}
-          sizes="(max-width:767px) calc(100vw - 48px), 40vw"
+          widths={[360, 720, 960, 1448]}
+          sizes="(max-width:767px) calc(100vw - 48px), min(600px, 40vw)"
           loading="lazy"
         />
         <figcaption>{site.images.renderingCaption}</figcaption>

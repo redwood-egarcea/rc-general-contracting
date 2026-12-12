@@ -1,5 +1,9 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import {
+  defineConfig,
+  passthroughImageService,
+  sharpImageService,
+} from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { indexable, site, vars } from './scripts/site-config.mjs';
@@ -31,10 +35,18 @@ if (
 }
 export default defineConfig({
   site,
+  // Start a fresh cache path for clients with immutable, unencoded images.
+  build: { assets: '_assets' },
+  image: {
+    service: {
+      build: sharpImageService(),
+      runtime: passthroughImageService(),
+    },
+  },
   output: 'static',
   trailingSlash: 'ignore',
   adapter: cloudflare({
-    imageService: 'compile',
+    imageService: 'custom',
     prerenderEnvironment: 'node',
   }),
   session: false,

@@ -27,6 +27,8 @@ const structured = {
   '@type': 'GeneralContractor',
   '@id': organizationId,
   name: site.name,
+  alternateName: site.alternateNames,
+  description: site.home.description,
   url: siteUrl,
   areaServed: serviceAreas.map((name) => ({
     '@type': name === 'Huron County' ? 'AdministrativeArea' : 'Place',
@@ -46,6 +48,7 @@ const structured = {
       itemOffered: {
         '@type': 'Service',
         name: data.title,
+        description: data.description,
         url: new URL(`/services/#${id}`, siteUrl).href,
         provider: { '@id': organizationId },
       },

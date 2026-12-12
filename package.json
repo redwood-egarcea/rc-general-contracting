@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "prebuild": "node scripts/generate-static.mjs",
-    "build": "astro build && node scripts/secure-build.mjs",
+    "build": "astro build && node scripts/secure-build.mjs && node scripts/check-images.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "wrangler types --strict-vars=false",
@@ -45,6 +45,7 @@
     "jsonc-parser": "^3.3.1",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.0.1",
+    "sharp": "0.35.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.1"
   }
