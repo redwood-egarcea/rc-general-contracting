@@ -10,7 +10,9 @@ export async function verifySite(
 ) {
   const site = 'https://rcgcinc.ca';
   const api = await request(site + '/api/google-rating', {
-    redirect: 'error',
+    // Workers on our compatibility date support manual redirects. A 3xx
+    // will fail the response.ok check below without following the redirect.
+    redirect: 'manual',
     cache: 'no-store',
     signal: AbortSignal.timeout(12000),
   });
@@ -33,26 +35,34 @@ export async function verifySite(
   const score = root + '[data-score]';
   const count = root + '[data-review-label]';
   const date = root + 'time[datetime="' + record.checkedOn + '"]';
-  const stars = root + '.review-stars svg[fill="currentColor"]';
+  // Browser Run supplies dimensions for the HTML container, but returns
+  // null dimensions for individual SVGs. Count the matching SVGs directly.
+  const stars = root + '.review-stars';
+  const filled = stars + ' svg[fill="currentColor"]';
+  const all = stars + ' svg';
   const page = await browser.quickAction('scrape', {
     url: site + '/#reviews',
-    elements: [score, count, date, stars].map((selector) => ({ selector })),
+    elements: [score, count, date, stars, all, filled].map((selector) => ({
+      selector,
+    })),
     waitForSelector: { selector: date, visible: true, timeout: 12000 },
     cacheTTL: 0,
   });
   if (!page.ok) throw new Error('Browser Run could not verify the homepage');
   const data = await page.json<BrowserRunScrapeSuccessResponse>();
+  const matches = (selector: string) =>
+    data.result.find((entry) => entry.selector === selector)?.results ?? [];
   const visible = (selector: string) =>
-    data.result
-      .find((entry) => entry.selector === selector)
-      ?.results.filter((e) => e.width > 0 && e.height > 0) ?? [];
+    matches(selector).filter((e) => e.width > 0 && e.height > 0);
   if (
     !data.success ||
     data.meta.status !== 200 ||
     visible(score)[0]?.text.trim() !== record.rating.toFixed(1) ||
     visible(count)[0]?.text.trim() !== reviewLabel(record.reviewCount) ||
     visible(date)[0]?.text.trim() !== record.checkedOn ||
-    visible(stars).length !== Math.round(record.rating)
+    visible(stars).length !== 1 ||
+    matches(all).length !== 5 ||
+    matches(filled).length !== Math.round(record.rating)
   )
     throw new Error('Live rating display differs from Google');
 }
