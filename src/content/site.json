@@ -24,19 +24,24 @@
       "href": "/#about"
     },
     {
-      "label": "Contact",
+      "label": "Reviews",
+      "href": "/#reviews"
+    },
+    {
+      "label": "Contact us",
       "href": "/contact/"
     }
   ],
-  "enquiry": "Tell us about your project",
+  "enquiry": "Start a project",
   "home": {
     "title": "General contractor in Kincardine | RC General Contracting",
     "description": "RC General Contracting Inc builds and renovates homes and commercial spaces in Kincardine, Saugeen Shores and Huron County, Ontario.",
-    "heading": "Design, renovate, build.",
-    "intro": "Based in Kincardine, Ontario, RC General Contracting Inc builds and renovates homes and commercial spaces.",
-    "servicesHeading": "Design and construction, together",
-    "servicesIntro": "We offer complete construction services for residential and commercial projects, from drawings and permits to renovations, new builds and finishing work.",
-    "servicesLink": "Explore our services",
+    "location": "Kincardine, Ontario",
+    "heading": "Renovations & new builds",
+    "intro": "We take care of design, permits and construction for homes and commercial spaces along Lake Huron.",
+    "servicesHeading": "From plans to finishing work",
+    "servicesIntro": "Based in Kincardine, RC General Contracting Inc works on homes and commercial properties in Bruce and Huron counties.",
+    "servicesLink": "All services",
     "aboutHeading": "About RC General Contracting Inc",
     "about": [
       "Joshua Newbigging founded Royal City General Contracting Inc in Guelph in 2017. The company moved to Kincardine, Ontario, in 2026 and now operates as RC General Contracting Inc.",
@@ -57,7 +62,7 @@
   "services": {
     "title": "Renovations & new builds in Kincardine | RC General Contracting",
     "description": "Planning a renovation or new build in Kincardine, Port Elgin or Southampton? We handle design, permits, construction and finishing work.",
-    "heading": "Renovations and new builds",
+    "heading": "Our services",
     "intro": "RC General Contracting Inc builds and renovates homes and commercial spaces in Kincardine, Saugeen Shores and Huron County.",
     "sectionHeading": "From drawings to finishing work",
     "scopeNote": "Our services are not limited to this list. Tell us what you have in mind.",
@@ -67,10 +72,10 @@
   "areas": {
     "title": "Where we build | Kincardine, Saugeen Shores & Huron County",
     "description": "Building or renovating in Tiverton, Inverhuron, Ripley, Point Clark or Paisley? Check our Ontario service areas and find local permit guides.",
-    "heading": "Where does RC General Contracting work?",
-    "intro": "We’re based in Kincardine, Ontario. We build and renovate homes and commercial spaces in Kincardine, Saugeen Shores, Huron County and the communities listed below.",
-    "summaryHeading": "Our Ontario service areas",
-    "summaryIntro": "Choose your community to find local building information for your renovation or new build.",
+    "heading": "Where we work",
+    "intro": "We build and renovate homes and commercial spaces in Kincardine, Saugeen Shores, Huron County and the communities listed below. Choose your community for local permit information.",
+    "summaryHeading": "Where we work",
+    "summaryIntro": "We’re based in Kincardine, Ontario. Choose your community for local building and permit information.",
     "planningHeading": "Planning your project",
     "planningIntro": "Tell us where the property is and what you’d like to build or change. If you already have drawings or a permit application underway, let us know.",
     "groups": [
@@ -137,7 +142,7 @@
     "description": "Call or email RC General Contracting Inc in Kincardine, Ontario to discuss a renovation or new build. Check which communities we serve.",
     "heading": "Tell us about your project",
     "intro": "Call or email our Kincardine team. Tell us where the property is, what you’d like to build or change and whether you have drawings.",
-    "directHeading": "Contact us directly",
+    "directHeading": "Get in touch",
     "formHeading": "Send an enquiry",
     "requiredHint": "All three fields are required.",
     "fallbackLink": "Use our social contact links",

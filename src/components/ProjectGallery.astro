@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import kitchen from '../assets/kitchen.jpg';
+import framing from '../assets/framing.jpg';
+import rendering from '../assets/rendering.png';
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+
+const projects = [
+  {
+    image: kitchen,
+    alt: site.images.kitchen,
+    title: 'Kitchen renovation',
+    caption: 'Kincardine, ON',
+  },
+  {
+    image: framing,
+    alt: site.images.framing,
+    title: 'Interior framing',
+    caption: site.images.framingCaption,
+  },
+  {
+    image: rendering,
+    alt: site.images.rendering,
+    title: 'Kitchen design',
+    caption: 'Concept rendering',
+  },
+];
+---
+
+<div class="project-gallery" role="group" aria-label="Project gallery">
+  <div aria-live="polite" aria-atomic="true">
+    {projects.map(({ image, alt, title, caption }, index) => (
+      <figure hidden={index !== 0}>
+        <Picture
+          src={image}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpeg"
+          alt={alt}
+          widths={[360, 720, 960, 1080, 1440, 1688].filter(
+            (width) => width <= image.width,
+          )}
+          sizes="(max-width: 840px) min(88vw, 648px), min(54vw, 920px)"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+        />
+        <figcaption>
+          <Icon name="roof" />
+          <span>{title}</span>
+          <span class="caption-detail">{caption}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="gallery-controls" hidden>
+    <button type="button" aria-label="Previous project image">
+      <Icon name="previous" />
+    </button>
+    <button type="button" aria-label="Next project image">
+      <Icon name="next" />
+    </button>
+  </div>
+</div>
+<script>
+  const gallery = document.querySelector('.project-gallery');
+  if (gallery) {
+    const slides = gallery.querySelectorAll('figure');
+    const controls = gallery.querySelector<HTMLElement>('.gallery-controls')!;
+    const [previous, next] = controls.querySelectorAll('button');
+    let current = 0;
+    function step(delta: number) {
+      slides[current].hidden = true;
+      current = (current + delta + slides.length) % slides.length;
+      slides[current].hidden = false;
+    }
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    controls.hidden = false;
+  }
+</script>

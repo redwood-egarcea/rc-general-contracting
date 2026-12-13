@@ -1,5 +1,13 @@
 # Copy review
 
+## 13 December 2026 portfolio redesign
+
+The owner selected the architectural portfolio. The Humanizer pass covered the homepage, services, area guide, contact page and shared navigation. The heading and introduction describe the existing scope. Kincardine appears beside the location pin and on the kitchen caption. The other images describe framing and a concept rendering without attributing either to the kitchen project.
+
+The homepage now summarizes each service in prose. The detailed lists and answers remain in Services. The full kitchen photograph and description are available from the project link under How we work. The five area groups still cover all ten locations and link to their municipal resources. The service descriptions also supply the structured offer catalogue.
+
+The contact prompt still leads to verified details and social links. The Google profile link, date, attributed client quotations, copyright line and existing metadata remain intact.
+
 ## 12 December 2026 release
 
 The owner requested the SEO and answer engine changes and confirmed Kincardine for the featured kitchen. The editable [project description](../src/content/project.json) describes the photographed layout and the walking space between the island and dining area. No cost, construction date, client identity, before condition or performance claim was supplied. The separate framing photo and rendering do not document this kitchen.

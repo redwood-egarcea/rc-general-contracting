@@ -3,7 +3,7 @@
     "id": "design-planning",
     "order": 1,
     "title": "Design and planning",
-    "description": "We work with you on drawings, designs and 3D renderings to develop your vision. Our design services include engineering and permits.",
+    "description": "We plan the layout with you, prepare drawings and 3D renderings, and handle engineering and permits.",
     "detail": "We start with the property and how you want to use the space. Drawings give us a layout to review together. A 3D rendering helps you see how the room will look before construction starts.",
     "items": [
       "Drawings and designs",
@@ -36,7 +36,7 @@
     "id": "construction-finishing",
     "order": 3,
     "title": "Construction and finishing",
-    "description": "Our work includes the structure, surfaces and details that bring a space together.",
+    "description": "We handle framing, drywall, flooring, tiling and waterproofing. We also paint, fit trim and cabinetry, and build decks and fences.",
     "detail": "We take on framing, drywall and waterproofing, as well as outdoor work such as decks and fences. Inside, we install flooring, tile, trim and cabinetry and paint the finished space.",
     "groupedItems": [
       "Framing and drywall",

@@ -3,49 +3,53 @@ import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import rendering from '../assets/rendering.png';
 import { site } from '../lib/site';
+import Icon from './Icon.astro';
 const services = (await getCollection('services')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
 
-<section class="section wrap" aria-labelledby="services-heading">
-  <h2 id="services-heading">{site.home.servicesHeading}</h2>
-  <div class="service-overview">
-    <div class="reading">
-      <p>{site.home.servicesIntro}</p>
+<section class="band" id="services" aria-labelledby="services-heading">
+  <div class="wrap">
+    <div class="section-bar">
+      <h2 id="services-heading">{site.home.servicesHeading}</h2>
       <a class="text-link" href="/services/">
         {site.home.servicesLink}
+        <Icon name="next" />
       </a>
-      <figure>
-        <Picture
-          src={rendering}
-          formats={['avif', 'webp']}
-          fallbackFormat="jpeg"
-          alt={site.images.rendering}
-          width={724}
-          height={543}
-          widths={[360, 720, 960, 1448]}
-          sizes="(max-width:767px) calc(100vw - 48px), min(600px, 40vw)"
-          loading="lazy"
-        />
-        <figcaption>{site.images.renderingCaption}</figcaption>
-      </figure>
     </div>
-    <div class="service-list">
-      {services.map(({ id, data }) => (
-        <article>
-          <h3>
-            <a href={`/services/#${id}`}>{data.title}</a>
-          </h3>
-          <p>{data.description}</p>
-          <ul class="service-items">
-            {data.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
-      <p>{site.services.scopeNote}</p>
+    <div class="split service-overview">
+      <div>
+        <p>{site.home.servicesIntro}</p>
+        <figure>
+          <Picture
+            src={rendering}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            alt={site.images.rendering}
+            width={724}
+            height={543}
+            widths={[360, 720, 960, 1448]}
+            sizes="(max-width:840px) min(88vw, 648px), min(700px, 40vw)"
+            loading="lazy"
+          />
+          <figcaption>{site.images.renderingCaption}</figcaption>
+        </figure>
+      </div>
+      <div class="service-overview-list">
+        {services.map(({ id, data }) => (
+          <article>
+            <h3>
+              <a href={`/services/#${id}`}>
+                {data.title}
+                <Icon name="diagonal" />
+              </a>
+            </h3>
+            <p>{data.description}</p>
+          </article>
+        ))}
+        <p class="scope-note">{site.services.scopeNote}</p>
+      </div>
     </div>
   </div>
 </section>

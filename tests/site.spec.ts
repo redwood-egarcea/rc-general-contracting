@@ -64,6 +64,78 @@ const syntheticDetails = {
   phone: '+1 202 555 0100',
 };
 
+test('the mobile menu supports keyboard dismissal and local navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/services/');
+  const button = page.getByRole('button', { name: 'Menu' });
+  const nav = page.locator('#main-nav');
+  await expect(nav).toBeHidden();
+  await button.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Tab');
+  await expect(
+    nav.getByRole('link', { name: 'Services', exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await nav.getByText('Service areas').click();
+  await expect(page).toHaveURL(/\/service-areas\/$/);
+  await page.locator('.page-index a[href="#saugeen-shores"]').click();
+  await expect(page.locator('#saugeen-shores h2')).toBeInViewport();
+});
+
+test('the gallery wraps, keeps focus and identifies the rendering separately', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const gallery = page.getByRole('group', { name: 'Project gallery' });
+  const next = gallery.getByRole('button', { name: 'Next project image' });
+  const previous = gallery.getByRole('button', {
+    name: 'Previous project image',
+  });
+  const image = gallery.getByRole('img');
+  await expect(image).toHaveAccessibleName(site.images.kitchen);
+  await previous.press('Enter');
+  await expect(image).toHaveAccessibleName(site.images.rendering);
+  await expect(gallery.locator('figcaption:visible')).toContainText(
+    'Concept rendering',
+  );
+  await expect(gallery.locator('figcaption:visible')).not.toContainText(
+    'Kincardine',
+  );
+  await expect(previous).toBeFocused();
+  await next.click();
+  await expect(image).toHaveAccessibleName(site.images.kitchen);
+  await next.press('Space');
+  await expect(image).toHaveAccessibleName(site.images.framing);
+  await expect(next).toBeFocused();
+});
+
+test('mobile navigation and the featured photograph work without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
+  await page.goto('/');
+  await expect(page.locator('.menu-toggle, .gallery-controls')).toHaveCount(2);
+  await expect(
+    page.locator('header button:visible, .gallery-controls:visible'),
+  ).toHaveCount(0);
+  await expect(page.locator('.project-gallery img:visible')).toHaveAttribute(
+    'alt',
+    site.images.kitchen,
+  );
+  await page.locator('header a[href="/#reviews"]').click();
+  await expect(page.locator('#reviews-heading')).toBeInViewport();
+  await page.close();
+});
+
 test('initial verification reveals both details without a click or focus change', async ({
   page,
 }) => {

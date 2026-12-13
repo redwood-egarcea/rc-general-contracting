@@ -3,21 +3,23 @@ import { site } from '../lib/site';
 import ContactReveal from './ContactReveal.astro';
 import ContactScripts from './ContactScripts.astro';
 import ContactFallback from './ContactFallback.astro';
+import Icon from './Icon.astro';
 ---
 
-<section
-  id="contact"
-  class="section wrap home-contact"
-  aria-labelledby="contact-heading"
->
-  <h2 id="contact-heading">{site.home.contactHeading}</h2>
-  <p>{site.home.contactIntro}</p>
-  <a class="button" href="/contact/">
-    {site.home.contactLink}
-  </a>
+<section id="contact" class="section wrap" aria-labelledby="contact-heading">
+  <div class="section-bar">
+    <div>
+      <h2 id="contact-heading">{site.home.contactHeading}</h2>
+      <p>{site.home.contactIntro}</p>
+    </div>
+    <a class="button" href="/contact/">
+      {site.home.contactLink}
+      <Icon name="diagonal" />
+    </a>
+  </div>
+  <div class="home-direct-contact split">
+    <ContactReveal id="home-direct" />
+    <ContactFallback />
+  </div>
 </section>
-<div class="wrap home-direct-contact">
-  <ContactReveal id="home-direct" />
-  <ContactFallback />
-</div>
 <ContactScripts />

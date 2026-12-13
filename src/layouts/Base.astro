@@ -19,14 +19,14 @@ const icon = await getImage({
   width: 96,
   height: 96,
   format: 'png',
-  background: '#f4f6f4',
+  background: '#f9f7f1',
 });
 const touchIcon = await getImage({
   src: logo,
   width: 180,
   height: 180,
   format: 'png',
-  background: '#f4f6f4',
+  background: '#f9f7f1',
 });
 const brandImage = await getImage({ src: logo, width: 512, format: 'png' });
 const analytics =
@@ -43,12 +43,12 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
     <link rel="apple-touch-icon" sizes="180x180" href={touchIcon.src} />
     <meta
       name="theme-color"
-      content="#f4f6f4"
+      content="#f9f7f1"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#12232c"
+      content="#122530"
       media="(prefers-color-scheme: dark)"
     />
     <SEO
@@ -61,7 +61,7 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
     />
     <link
       rel="preload"
-      href="/fonts/barlow-condensed-latin-600-normal.woff2"
+      href="/fonts/newsreader-latin-400-opsz.woff2"
       as="font"
       type="font/woff2"
       crossorigin
