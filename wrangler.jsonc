@@ -12,6 +12,7 @@
   },
   "workers_dev": false,
   "preview_urls": true,
+  "services": [{ "binding": "RATING_SERVICE", "service": "rcgcinc-rating" }],
   "vars": {
     "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAFDX12xO2TaB_Hju",
     "PUBLIC_TURNSTILE_REVEAL_SITE_KEY": "0x4AAAAAAFDX2Mapjzr8dkH9",

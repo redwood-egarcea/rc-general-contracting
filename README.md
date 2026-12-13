@@ -43,7 +43,7 @@ npm run build
 - `src/content/services.json` contains the service scope, questions and local links, validated by Zod.
 - [Kincardine kitchen project](src/content/project.json) contains the editable project story, caption, alt text and link labels. Keep location details consistent across the story and the area guide.
 - `src/content/testimonials.json`: exact source testimonials, names, dates and ratings. Preserve quotations unless the owner approves a change.
-- The homepage displays the Google rating as five stars beside the reviews link. It renders the last release's verified figures in HTML, then requests `/api/google-rating` on load. The Worker reads the latest validated [rating record](src/content/google-rating.json) from the protected `main` branch. If a request fails, the HTML and reviews link remain usable. The visible verification date, link title, rating and count refresh together. Visitors make no request to Google Maps unless they follow the link.
+- The homepage displays the Google rating as five stars beside the reviews link. It renders the last release's verified figures in HTML, then requests `/api/google-rating` on load. The site reads the latest verified figures from a private Cloudflare Worker. The [release snapshot](src/content/google-rating.json) supplies the initial HTML and offline fallback. If a request fails, the HTML and reviews link remain usable. The visible verification date, link title, rating and count refresh together. Visitors make no request to Google Maps unless they follow the link.
 - `src/content/messages.json`: form and contact-reveal states, validation and errors.
 - `src/assets/`: approved original company imagery, processed through Astro Image/Picture.
 - `src/styles/global.css`: selected light/dark tokens, layout and interaction styling.
@@ -54,9 +54,22 @@ The workflow uses Node 24 and pins GitHub’s official actions to release commit
 
 ## Refreshing the Google rating
 
-The scheduled local Codex check reads the overall rating and total number of reviews on the [Kincardine Google Business Profile](https://www.google.com/maps?cid=172015792540609456). It runs on the owner's Mac while Codex is available. It does not collect reviewer names or text. No Google Cloud billing or API key is configured.
+The private `rcgcinc-rating` Worker runs on Cloudflare without a local computer, Google login, GitHub write access or a public route. Its [Cron Trigger](wrangler.rating.jsonc) covers 14:00, 15:00 and 16:00 UTC. The handler checks at 10 a.m. Toronto time year-round and retries at 11 a.m. if needed. A new store initializes on its first event. Once the Toronto date has a verified reading, further events that day skip the browser.
 
-When Google shows different figures, run `node scripts/record-google-rating.mjs <rating> <review-count>` on a branch based on current `main`. This changes only `src/content/google-rating.json`. Merge the data-only pull request after the required quality check passes. Run `node scripts/check-google-rating.mjs` to verify that the live Worker read the published record. Confirm both figures on [the public feed](https://rcgcinc.ca/api/google-rating) and [the homepage](https://rcgcinc.ca/#reviews) after the caches refresh. No Worker deployment is needed for a data-only update. Keep the previous figures if the listing or either figure cannot be verified. If Google is unchanged, still run the live check and inspect the rendered stars and count. Report a mismatch or a release fallback even when the figures match. The record script leaves unchanged data and its original observation date untouched.
+Cloudflare Browser Run opens the [Google listing](https://www.google.com/maps?hl=en&cid=172015792540609456). It reads only the business identity and the overall score and count in the listing header. A missing field, different business or disagreement between the visible count and its label fails the event without replacing the stored reading. The SQLite-backed Durable Object keeps one summary and its verification timestamp. The date updates after successful checks even when the figures stay the same. The job then checks the live feed, score, stars, count and date on the rendered homepage. A display failure records a Worker error and leaves the verified summary intact. Google's public layout can change. Check the private Worker's scheduled invocations and errors in Cloudflare Workers Logs after a failure.
+
+Deploy the private Worker before the site, using the rcgcinc account. The service binding only reads the stored result. The public endpoint cannot initiate Google requests.
+
+```sh
+npx wrangler deploy --config wrangler.rating.jsonc --profile rcgcinc
+npm run build
+npx wrangler deploy --profile rcgcinc
+node scripts/check-google-rating.mjs
+```
+
+The checker verifies the [feed](https://rcgcinc.ca/api/google-rating) and the rendered [homepage](https://rcgcinc.ca/#reviews) on mobile and desktop using Playwright Chromium. To compare an independent Google reading, append the origin, rating and total as arguments. A valid feed returns `X-Rating-Source: cloudflare-browser` and an ISO `X-Rating-Verified-At`. A reading older than 27 hours returns `cloudflare-stale` with its real date. A missing or invalid store returns `release-fallback`. Both conditions fail the checker, even with HTTP 200. The offline test preview intentionally uses the fallback.
+
+To update the HTML fallback for a future release, use `node scripts/record-google-rating.mjs <rating> <review-count>` only with freshly verified values. Daily updates need no commits or redeployments.
 
 ## Adding a page
 

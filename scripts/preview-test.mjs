@@ -17,6 +17,8 @@ for (const limiter of config.ratelimits ?? []) {
 delete config.account_id;
 delete config.routes;
 delete config.route;
+// Offline tests use the release summary or intercept the browser's API call.
+delete config.services;
 delete config.configPath;
 delete config.userConfigPath;
 await mkdir('.wrangler/test', { recursive: true });
