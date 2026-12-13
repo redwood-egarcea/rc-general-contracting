@@ -184,13 +184,24 @@ test('the post-check rejects stale sources, changed counts and missing stars', a
         _action: string,
         options: BrowserRunScrapeOptions,
       ) => {
-        const values = [['4.2'], [label], [day], Array(stars).fill('')];
+        const values = [
+          ['4.2'],
+          [label],
+          [day],
+          [''],
+          Array(5).fill(null),
+          Array(stars).fill(null),
+        ];
         return Response.json({
           success: true,
           meta: { status: 200 },
           result: options.elements.map(({ selector }, i) => ({
             selector,
-            results: values[i].map((text) => ({ text, width: 20, height: 20 })),
+            results: values[i].map((text) => ({
+              text,
+              width: text === null ? null : 20,
+              height: text === null ? null : 20,
+            })),
           })),
         });
       },
