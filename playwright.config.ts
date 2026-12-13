@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://localhost:8797', trace: 'retain-on-failure' },
   projects: [
-    { name: 'security', testMatch: 'security.spec.ts' },
+    { name: 'security', testMatch: ['security.spec.ts', 'rating.spec.ts'] },
     {
       name: 'chromium',
       testMatch: 'site.spec.ts',
