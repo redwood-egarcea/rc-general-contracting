@@ -1,0 +1,330 @@
+/* Portfolio */
+.home-hero {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  padding-block: clamp(36px, 3.33vw, 60px) clamp(40px, 4.16vw, 72px);
+}
+.hero-intro {
+  padding: 32px 24px 80px 0;
+  align-self: center;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.location .icon {
+  color: var(--color-action);
+}
+.hero-intro h1 {
+  max-width: 5.5em;
+  font-size: min(6.35vw, 6.875rem);
+  line-height: 1.005;
+  margin: 36px 0 20px;
+  letter-spacing: -0.038em;
+}
+.hero-intro p {
+  font-size: clamp(1.1875rem, 1.52vw, 1.5625rem);
+  line-height: 1.42;
+  max-width: min(32vw, 510px);
+  text-wrap: pretty;
+}
+.project-gallery {
+  position: relative;
+  min-width: 0;
+  align-self: center;
+}
+.project-gallery picture {
+  display: block;
+  aspect-ratio: 1.23;
+  overflow: hidden;
+  background: var(--color-soft);
+}
+.project-gallery img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 50%;
+}
+.project-gallery figcaption {
+  display: flex;
+  gap: 12px;
+  color: var(--color-ink);
+  align-items: center;
+  margin-top: 16px;
+  padding-right: 112px;
+  min-height: 44px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.icon-roof {
+  color: var(--color-action);
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+}
+.caption-detail {
+  font-weight: 400;
+  color: var(--color-body);
+}
+.caption-detail::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.gallery-controls {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+}
+.gallery-controls button {
+  height: 44px;
+  width: 44px;
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.gallery-controls button:hover {
+  background: var(--color-soft);
+  border-color: var(--color-control-border);
+  color: var(--color-ink);
+}
+
+/* Service and company introductions */
+.service-overview {
+  grid-template-columns: 44% minmax(0, 1fr);
+  column-gap: 7%;
+}
+.service-overview figure {
+  margin-top: 32px;
+}
+.service-overview-list article {
+  position: relative;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+.service-overview-list article:first-child {
+  border-top: 1px solid var(--color-divider);
+}
+.service-overview-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+}
+.service-overview-list a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.service-overview-list article p {
+  margin: 12px 32px 0 0;
+}
+.scope-note {
+  margin-top: 24px;
+  font-size: 1rem;
+}
+.about {
+  position: relative;
+  padding-bottom: 0;
+}
+.practice {
+  align-items: center;
+  grid-template-columns: 48% minmax(0, 1fr);
+}
+
+/* The Google profile is separate from the selected quotations. */
+.rating-summary {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.google-reviews,
+.reviews-link,
+.review-stars {
+  display: flex;
+  align-items: center;
+}
+.google-reviews {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.review-score {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.review-stars {
+  color: var(--color-action);
+}
+.reviews-link {
+  gap: 8px;
+}
+.rating-date {
+  text-align: right;
+  font-size: 1rem;
+}
+.testimonial-heading {
+  font-size: 1.125rem;
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  margin-bottom: 16px;
+  color: var(--color-body);
+}
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+}
+.review {
+  border-top: 1px solid var(--color-divider);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.review blockquote {
+  flex: 1;
+}
+.review blockquote p {
+  font-size: 1.3125rem;
+  line-height: 1.48;
+  color: var(--color-ink);
+}
+.review figcaption {
+  margin-top: 24px;
+}
+.review-author {
+  display: block;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+@media (max-width: 71.25rem) {
+  .hero-intro {
+    padding-block: 20px 60px;
+  }
+  .hero-intro h1 {
+    margin-top: 28px;
+  }
+  .hero-intro p {
+    font-size: 1.125rem;
+    max-width: 35vw;
+  }
+  .project-gallery picture {
+    aspect-ratio: 1.1;
+  }
+  .reviews {
+    gap: 24px;
+  }
+}
+@media (max-width: 58.75rem) {
+  .hero-intro {
+    padding-right: 8px;
+  }
+  .hero-intro p {
+    font-size: 1.0625rem;
+  }
+  .location {
+    font-size: 1rem;
+  }
+  .project-gallery figcaption {
+    display: grid;
+    gap: 0 12px;
+    grid-template-columns: auto 1fr;
+  }
+  .icon-roof {
+    grid-row: span 2;
+  }
+  .caption-detail::before {
+    display: none;
+  }
+  .review blockquote p {
+    font-size: 1.1875rem;
+  }
+}
+@media (max-width: 52.5rem) {
+  .home-hero,
+  .service-overview,
+  .practice,
+  .reviews {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  .home-hero {
+    padding-block: 40px 32px;
+  }
+  .hero-intro {
+    padding: 0;
+  }
+  .hero-intro h1 {
+    font-size: min(15.4vw, 5.375rem);
+    margin: 24px 0 12px;
+  }
+  .hero-intro p {
+    max-width: 46ch;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .project-gallery picture {
+    aspect-ratio: 1.32;
+  }
+  .project-gallery figcaption {
+    margin-top: 12px;
+  }
+  .service-overview-list article {
+    padding: 24px 0;
+  }
+  .rating-date {
+    text-align: left;
+  }
+  .google-reviews {
+    font-size: 1rem;
+    column-gap: 8px;
+  }
+  .review-score {
+    font-size: 1.625rem;
+  }
+  .review-stars svg {
+    width: 16px;
+  }
+  #contact .section-bar {
+    gap: 24px;
+  }
+}
+@media (max-width: 28.125rem) {
+  .icon-roof {
+    display: none;
+  }
+  .project-gallery figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-gallery figure:not([hidden]) {
+    animation: reveal-image 180ms var(--ease);
+  }
+  @keyframes reveal-image {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

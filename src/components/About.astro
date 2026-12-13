@@ -1,20 +1,24 @@
 ---
 import { Picture } from 'astro:assets';
 import framing from '../assets/framing.jpg';
-import kitchen from '../assets/kitchen.jpg';
 import project from '../content/project.json';
 import { site } from '../lib/site';
+import Icon from './Icon.astro';
 ---
 
-<section id="about" class="section wrap about" aria-labelledby="about-heading">
+<section
+  id="about"
+  class="section wrap split about"
+  aria-labelledby="about-heading"
+>
   <h2 id="about-heading">{site.home.aboutHeading}</h2>
-  <div class="about-columns">
+  <div>
     {site.home.about.map((text) => (
       <p>{text}</p>
     ))}
   </div>
 </section>
-<section class="section wrap practice" aria-labelledby="practice-heading">
+<section class="section wrap split practice" aria-labelledby="practice-heading">
   <figure>
     <Picture
       src={framing}
@@ -23,33 +27,19 @@ import { site } from '../lib/site';
       width={960}
       height={720}
       widths={[360, 720, 960]}
-      sizes="(max-width:767px) calc(100vw - 48px), 50vw"
+      sizes="(max-width:840px) min(88vw, 648px), min(760px, 46vw)"
       loading="lazy"
     />
     <figcaption>{site.images.framingCaption}</figcaption>
   </figure>
-  <div class="reading">
+  <div>
     <h2 id="practice-heading">{site.home.practiceHeading}</h2>
     {site.home.practice.map((text) => (
       <p>{text}</p>
     ))}
+    <a class="text-link" href="/services/#kincardine-kitchen">
+      {project.link}
+      <Icon name="next" />
+    </a>
   </div>
 </section>
-<figure class="wrap complete-work">
-  <Picture
-    src={kitchen}
-    formats={['avif', 'webp']}
-    fallbackFormat="jpeg"
-    alt={project.alt}
-    width={1688}
-    height={1126}
-    widths={[360, 720, 1080, 1688]}
-    sizes="(max-width:767px) calc(100vw - 48px), min(1440px, calc(100vw - 96px))"
-    loading="lazy"
-  />
-  <figcaption>
-    <a class="local-guide" href="/services/#kincardine-kitchen">
-      {project.link}
-    </a>
-  </figcaption>
-</figure>

@@ -1,21 +1,69 @@
 ---
 import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
 import { site } from '../lib/site';
 ---
 
-<header class="site-header wrap">
-  <a class="brand" href="/" aria-label={`${site.name}, home`}>
+<header class="site-header">
+  <div class="wrap header-bar">
     <BrandMark />
-    <span>{site.name}</span>
-  </a>
-  <nav aria-label={site.navigationLabel}>
-    {site.navigation.map((link) => (
-      <a
-        href={link.href}
-        aria-current={Astro.url.pathname === link.href ? 'page' : undefined}
-      >
-        {link.label}
-      </a>
-    ))}
-  </nav>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="main-nav"
+      aria-label="Menu"
+      aria-expanded="false"
+      hidden
+    >
+      <Icon name="menu" />
+      <Icon name="close" />
+    </button>
+    <nav id="main-nav" aria-label={site.navigationLabel}>
+      {site.navigation.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? 'page' : undefined}
+          class:list={[{ 'button contact-link': href === '/contact/' }]}
+        >
+          {label}
+          {href === '/contact/' && <Icon name="diagonal" />}
+        </a>
+      ))}
+    </nav>
+  </div>
 </header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  if (menu) {
+    const header = menu.closest('header')!;
+    menu.hidden = false;
+    const close = () => menu.setAttribute('aria-expanded', 'false');
+    menu.addEventListener('click', () => {
+      menu.setAttribute(
+        'aria-expanded',
+        String(menu.getAttribute('aria-expanded') !== 'true'),
+      );
+    });
+    header.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' &&
+        menu.getAttribute('aria-expanded') === 'true'
+      ) {
+        close();
+        menu.focus();
+      }
+    });
+    header.addEventListener('focusout', (event) => {
+      if (!header.contains(event.relatedTarget as Node | null)) close();
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        (!header.contains(target) || target.closest('a'))
+      )
+        close();
+    });
+    matchMedia('(max-width: 52.5rem)').addEventListener('change', close);
+  }
+</script>

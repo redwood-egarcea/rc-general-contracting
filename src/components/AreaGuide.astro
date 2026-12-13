@@ -1,52 +1,73 @@
 ---
 import { areaGroups, site } from '../lib/site';
 import project from '../content/project.json';
+import Icon from './Icon.astro';
 ---
 
-<div class="area-guide wrap">
-  {areaGroups.map(
-    ({
-      id,
-      heading,
-      question,
-      text,
-      context,
-      service,
-      serviceLink,
-      label,
-      href,
-    }) => (
-      <section id={id} class="area-columns">
-        <h2>{heading}</h2>
-        <div>
+<div class="area-guide wrap section detail-layout">
+  <nav class="page-index" aria-label="Find your community">
+    <p>Find your community</p>
+    {areaGroups.map(({ id, heading }) => (
+      <a class="row-link" href={`#${id}`}>
+        {heading}
+        <Icon name="down" />
+      </a>
+    ))}
+  </nav>
+  <div class="detail-list">
+    {areaGroups.map(
+      ({
+        id,
+        heading,
+        question,
+        text,
+        context,
+        service,
+        serviceLink,
+        label,
+        href,
+      }) => (
+        <section id={id}>
+          <h2>{heading}</h2>
           <h3>{question}</h3>
           <p>{text}</p>
           <p>{context}</p>
           <div class="related-links">
-            <a href={`/services/#${service}`}>{serviceLink}</a>
+            <a class="text-link" href={`/services/#${service}`}>
+              {serviceLink}
+              <Icon name="next" />
+            </a>
             {id === 'kincardine' && (
-              <a href="/services/#kincardine-kitchen">{project.link}</a>
+              <a class="text-link" href="/services/#kincardine-kitchen">
+                {project.link}
+                <Icon name="next" />
+              </a>
             )}
             <a class="text-link" href={href} rel="external">
               {label}
+              <Icon name="diagonal" />
             </a>
           </div>
-        </div>
-      </section>
-    ),
-  )}
-  <section class="area-columns">
+        </section>
+      ),
+    )}
+  </div>
+</div>
+<section class="band">
+  <div class="wrap split">
     <h2>{site.areas.planningHeading}</h2>
     <div>
       <p>{site.areas.planningIntro}</p>
       <div class="action-links">
         <a class="button" href="/contact/#direct-heading">
           {site.home.contactLink}
+          <Icon name="diagonal" />
         </a>
-        <a class="hero-alternative" href="/services/">
+        <a class="text-link" href="/services/">
           {site.home.servicesLink}
+          <Icon name="next" />
         </a>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>

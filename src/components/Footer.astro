@@ -1,28 +1,29 @@
 ---
 import { site } from '../lib/site';
 import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
 ---
 
-<footer class="site-footer wrap">
-  <div class="footer-top">
-    <a class="footer-brand" href="/">
-      <BrandMark compact />
-      {site.name}
-    </a>
-    <nav aria-label={site.footerLabel}>
-      {site.socials.map((link) => (
-        <a href={link.href} rel="external">
-          {link.label}
-        </a>
-      ))}
-      {site.navigation
-        .filter(
-          ({ href }) => href === '/service-areas/' || href === '/contact/',
-        )
-        .map(({ href, label }) => (
-          <a href={href}>{label}</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <BrandMark footer />
+      <nav aria-label={site.footerLabel}>
+        {site.socials.map((link) => (
+          <a href={link.href} rel="external">
+            {link.label}
+            <Icon name="diagonal" />
+          </a>
         ))}
-    </nav>
+        {site.navigation
+          .filter(
+            ({ href }) => href === '/service-areas/' || href === '/contact/',
+          )
+          .map(({ href, label }) => (
+            <a href={href}>{label}</a>
+          ))}
+      </nav>
+    </div>
+    <p>{site.copyright}</p>
   </div>
-  <p>{site.copyright}</p>
 </footer>

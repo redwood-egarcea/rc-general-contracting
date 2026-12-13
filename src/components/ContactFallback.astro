@@ -1,5 +1,6 @@
 ---
 import { site } from '../lib/site';
+import Icon from './Icon.astro';
 ---
 
 <section
@@ -11,7 +12,10 @@ import { site } from '../lib/site';
   <p>{site.contact.fallback}</p>
   <nav aria-label={site.contact.fallbackHeading} class="social-links">
     {site.socials.map(({ label, href }) => (
-      <a href={href}>{label}</a>
+      <a class="text-link" href={href}>
+        {label}
+        <Icon name="diagonal" />
+      </a>
     ))}
   </nav>
 </section>
