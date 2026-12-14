@@ -8,11 +8,31 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/404", "/404/", "/404.html"],
+    "run_worker_first": [
+      "/api/*",
+      "/404",
+      "/404/",
+      "/404.html",
+      "/admin",
+      "/admin/*",
+      "/media/*",
+      "/",
+      "/services/",
+      "/service-areas/",
+      "/contact/",
+      "/guides/*",
+      "/sitemap-0.xml",
+    ],
   },
   "workers_dev": false,
   "preview_urls": true,
   "services": [{ "binding": "RATING_SERVICE", "service": "rcgcinc-rating" }],
+  "durable_objects": {
+    "bindings": [{ "name": "CONTENT", "class_name": "SiteContent" }],
+  },
+  "migrations": [
+    { "tag": "content-v1", "new_sqlite_classes": ["SiteContent"] },
+  ],
   "vars": {
     "PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAFDX12xO2TaB_Hju",
     "PUBLIC_TURNSTILE_REVEAL_SITE_KEY": "0x4AAAAAAFDX2Mapjzr8dkH9",
@@ -28,9 +48,15 @@
       "CONTACT_EMAIL",
       "CONTACT_PHONE",
       "FORM_DESTINATION",
+      "ADMIN_PASSWORD_SHA256",
     ],
   },
   "ratelimits": [
+    {
+      "name": "ADMIN_LOGIN_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 5, "period": 60 },
+    },
     {
       "name": "API_RATE_LIMITER",
       "namespace_id": "1001",

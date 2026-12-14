@@ -20,7 +20,7 @@ const page = site.navigation.find(({ href }) => href === Astro.url.pathname);
       <h1>{heading}</h1>
     </div>
     <div>
-      <p>{intro}</p>
+      <p data-copy="Introduction">{intro}</p>
       {enquiry && (
         <a class="button" href="/contact/">
           {site.enquiry}

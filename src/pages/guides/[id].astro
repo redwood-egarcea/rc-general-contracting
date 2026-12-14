@@ -4,7 +4,7 @@ import AreaSummary from '../../components/AreaSummary.astro';
 import GuideDate from '../../components/GuideDate.astro';
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
-import { site } from '../../lib/site';
+import { site, siteUrl } from '../../lib/site';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -45,9 +45,16 @@ const sections = headings.filter(({ depth }) => depth === 2);
         <div class="split">
           <h1>{data.title}</h1>
           <div>
-            <p>{data.intro}</p>
+            <p data-guide-intro>{data.intro}</p>
             <p class="byline">
-              {site.name} <GuideDate date={data.published} />
+              {site.name}
+              <a
+                href={new URL(Astro.url.pathname, siteUrl).href}
+                rel="bookmark"
+                title="Permanent link to this guide"
+              >
+                <GuideDate date={data.published} />
+              </a>
             </p>
           </div>
         </div>
@@ -102,8 +109,9 @@ const sections = headings.filter(({ depth }) => depth === 2);
     font-weight: 600;
     color: var(--color-ink);
   }
-  .byline :global(time) {
+  .byline a {
     display: block;
+    width: fit-content;
     color: var(--color-body);
     font-weight: 400;
   }

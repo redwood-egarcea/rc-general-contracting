@@ -21,7 +21,7 @@ const guides = (await getCollection('guides')).sort((a, b) =>
   />
   <div class="wrap section guide-list">
     {guides.map(({ id, data }, index) => (
-      <article class="split">
+      <article class="split" data-guide={`/guides/${id}/`}>
         <Picture
           src={data.cover}
           alt={data.alt}
@@ -52,29 +52,29 @@ const guides = (await getCollection('guides')).sort((a, b) =>
   <AreaSummary />
 </Base>
 
-<style>
-  .split {
+<style is:global>
+  .guide-list .split {
     position: relative;
     align-items: center;
   }
-  article + article {
+  .guide-list article + article {
     margin-top: var(--section-space);
   }
-  .text-link::after {
+  .guide-list .text-link::after {
     content: '';
     position: absolute;
     inset: 0;
   }
-  article:has(a:hover) h2 {
+  .guide-list article:has(a:hover) h2 {
     color: var(--color-action);
   }
-  article p:first-child {
+  .guide-list article p:first-child {
     margin-bottom: 16px;
     font-size: 1rem;
     color: var(--color-action);
     font-weight: 600;
   }
-  article :global(img) {
+  .guide-list img {
     display: block;
     width: 100%;
     height: auto;

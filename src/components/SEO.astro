@@ -106,6 +106,7 @@ const post = article && {
     .filter(Boolean)
     .map((item) => (
       <script
+        data-article={item === post ? 'true' : undefined}
         type="application/ld+json"
         set:html={JSON.stringify(item).replace(/</g, '\\u003c')}
       ></script>
