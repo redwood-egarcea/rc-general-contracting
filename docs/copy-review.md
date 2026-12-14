@@ -95,3 +95,9 @@ The owner requested automatic updates. Google now supplies the rating and count 
 ## Restored Google stars, 2026-12-11
 
 The owner requested the previous five-star display without the map. The Kincardine Google Business Profile showed 5.0 stars from 18 reviews at verification. The numeric score, star fills, accessible description and reviews link use the same summary. A singular count reads “Read 1 Google review”. The original three website testimonials remain unchanged.
+
+## Saugeen Shores project guide, 2026-12-14
+
+The Humanizer review covered the guide index and all four sections of the [article](../src/content/guides/saugeen-shores-community-improvement-plan.md). The [Town’s program page](https://www.saugeenshores.ca/business-and-development/planning-and-development-services/planning-and-development-applications/community-improvement-plan/) and its linked plan, section 5.1 and Schedules E through G, supplied the grant amounts, eligibility and payment terms. The guide links to the Town’s application form, its housing designs and Ontario’s second unit guide.
+
+The $90,000 additional cost and $800 monthly net rent are hypothetical. The example compares two layouts at their respective grant limits. The framing photo carries no location or funding claim.

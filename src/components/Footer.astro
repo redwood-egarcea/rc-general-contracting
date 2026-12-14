@@ -16,8 +16,8 @@ import Icon from './Icon.astro';
           </a>
         ))}
         {site.navigation
-          .filter(
-            ({ href }) => href === '/service-areas/' || href === '/contact/',
+          .filter(({ href }) =>
+            ['/service-areas/', '/guides/', '/contact/'].includes(href),
           )
           .map(({ href, label }) => (
             <a href={href}>{label}</a>

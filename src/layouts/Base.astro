@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
@@ -11,8 +12,9 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  article?: CollectionEntry<'guides'>['data'];
 }
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, article } = Astro.props;
 const og = await getImage({ src: kitchen, width: 1200, format: 'jpeg' });
 const icon = await getImage({
   src: logo,
@@ -58,6 +60,7 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
       ogImage={og.src}
       logoImage={brandImage.src}
       noindex={noindex}
+      article={article}
     />
     <link
       rel="preload"

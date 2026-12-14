@@ -1,0 +1,187 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import AreaSummary from '../../components/AreaSummary.astro';
+import GuideDate from '../../components/GuideDate.astro';
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { id: guide.id },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+}
+const { guide } = Astro.props;
+const { data } = guide;
+const { Content, headings } = await render(guide);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<Base
+  title={`${data.title} | RC General Contracting`}
+  description={data.description}
+  article={data}
+>
+  <article>
+    <header class="band">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li>
+              <a href="/">Home</a>
+            </li>
+            <li>
+              <a href="/guides/">Guides</a>
+            </li>
+            <li aria-current="page">{data.topic}</li>
+          </ol>
+        </nav>
+        <div class="split">
+          <h1>{data.title}</h1>
+          <div>
+            <p>{data.intro}</p>
+            <p class="byline">
+              {site.name} <GuideDate date={data.published} />
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="wrap section detail-layout">
+      <nav class="page-index" aria-label="In this guide">
+        <p>In this guide</p>
+        {sections.map(({ slug, text }) => (
+          <a class="row-link" href={`#${slug}`}>
+            {text}
+            <Icon name="down" />
+          </a>
+        ))}
+      </nav>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+  <AreaSummary />
+</Base>
+
+<style>
+  .breadcrumb {
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+  }
+  .breadcrumb li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breadcrumb li + li::before {
+    content: '';
+    width: 20px;
+    border-top: 1px solid;
+  }
+  .split {
+    align-items: center;
+    grid-template-columns: 51% minmax(0, 1fr);
+    gap: 20px 6%;
+    font-size: clamp(1.1875rem, 1rem + 0.45vw, 1.5rem);
+  }
+  h1 {
+    font-size: clamp(2.625rem, 1.75rem + 3.1vw, 5.5rem);
+  }
+  .byline {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .byline :global(time) {
+    display: block;
+    color: var(--color-body);
+    font-weight: 400;
+  }
+  .prose {
+    font-size: clamp(1.125rem, 1rem + 0.25vw, 1.25rem);
+    line-height: 1.6;
+    max-width: 64ch;
+    color: var(--color-body);
+  }
+  .prose :global(:is(h2, h3, strong, caption, th)) {
+    color: var(--color-ink);
+  }
+  .prose :global(h2) {
+    font-size: clamp(2.25rem, 1.5rem + 1.6vw, 3.5rem);
+    text-wrap: pretty;
+  }
+  .prose :global(h2:not(:first-child)) {
+    margin-top: 52px;
+    padding-top: 48px;
+    border-top: 1px solid var(--color-divider);
+  }
+  .prose :global(h3) {
+    margin-top: 32px;
+  }
+  .prose :global(:is(ol, ul)) {
+    padding-left: 1.4em;
+  }
+  .prose :global(li + li) {
+    margin-top: 16px;
+  }
+  .prose :global(a) {
+    color: var(--color-action);
+  }
+  .prose :global(a:hover) {
+    color: var(--color-hover);
+  }
+  .prose :global(table) {
+    width: 100%;
+    margin-block: 28px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .prose :global(caption) {
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  .prose :global(:is(td, th)) {
+    padding: 10px clamp(6px, 1vw, 16px);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .prose :global(thead) {
+    background: var(--color-soft);
+  }
+  .prose :global(th:first-child) {
+    text-align: left;
+  }
+  .prose :global(td:last-child) {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  article {
+    border-bottom: 1px solid var(--color-divider);
+  }
+  @media (max-width: 52.5rem) {
+    header {
+      padding-block: 32px 40px;
+    }
+    .split {
+      grid-template-columns: 100%;
+    }
+    .prose :global(table) {
+      font-size: 1rem;
+    }
+    .breadcrumb,
+    .breadcrumb li {
+      gap: 8px;
+    }
+  }
+</style>

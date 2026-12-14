@@ -11,6 +11,13 @@ const pages = [
   { path: '/', name: 'home', status: 200 },
   { path: '/services/', name: 'services', status: 200 },
   { path: '/service-areas/', name: 'service-areas', status: 200 },
+  ...urlMap
+    .filter((entry) => entry.new.startsWith('/guides/') && entry.status === 200)
+    .map(({ new: path, status }) => ({
+      path,
+      name: path.split('/').at(-2)!,
+      status,
+    })),
   { path: '/contact/', name: 'contact', status: 200 },
   { path: '/missing-page/', name: '404', status: 404 },
 ];
@@ -411,6 +418,48 @@ test('an invalid listing or an unavailable feed preserves the verified summary',
   }
 });
 
+test('the Saugeen Shores guide works from the menu and local area without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+    viewport: { width: 360, height: 800 },
+  });
+  const title = 'Saugeen Shores Community Improvement Plan';
+  const path = '/guides/saugeen-shores-community-improvement-plan/';
+  await page.goto('/');
+  await page.locator('#main-nav').getByRole('link', { name: 'Guides' }).click();
+  await page.getByRole('link', { name: title }).click();
+  await expect(page).toHaveURL(path);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  const table = page.getByRole('table', {
+    name: 'Maximum ARU grant per property',
+  });
+  await expect(table.getByRole('row')).toHaveCount(4);
+  await expect(table.getByRole('row').nth(2)).toHaveText(
+    /2\s*\$7,500\s*\$15,000/,
+  );
+  await page
+    .getByRole('navigation', { name: 'In this guide' })
+    .getByRole('link', { name: 'Costs to check on site' })
+    .click();
+  await expect(page.locator('#costs-to-check-on-site')).toBeInViewport();
+  await expect(
+    page.getByRole('link', { name: /Intent to Apply/ }),
+  ).toHaveAttribute('href', 'https://www.saugeenshores.ca/HousingITA');
+  await expect(
+    page.getByRole('link', { name: /current intake/i }),
+  ).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.saugeenshores\.ca\/.*\/community-improvement-plan\/$/,
+  );
+  await page.goto('/service-areas/#saugeen-shores');
+  await page.locator(`#saugeen-shores a[href="${path}"]`).click();
+  await expect(page).toHaveURL(path);
+  await page.close();
+});
+
 test('public pages expose the same Ontario coverage without JavaScript', async ({
   browser,
 }) => {
@@ -441,7 +490,20 @@ test('public pages expose the same Ontario coverage without JavaScript', async (
       );
       continue;
     }
-    const business = JSON.parse(await schema.innerText());
+    const entries = (await schema.allTextContents()).map((json) =>
+      JSON.parse(json),
+    );
+    const business = entries.find(
+      (item) => item['@type'] === 'GeneralContractor',
+    );
+    if (path.startsWith('/guides/') && path !== '/guides/') {
+      const article = entries.find((item) => item['@type'] === 'Article');
+      expect(article.headline).toBe(await page.locator('h1').innerText());
+      expect(article.datePublished).toBe(
+        await page.locator('time').getAttribute('datetime'),
+      );
+      expect(article.author['@id']).toBe(business['@id']);
+    }
     expect(business['@type']).toBe('GeneralContractor');
     expect(
       business.areaServed.map((area: { name: string }) => area.name).sort(),
@@ -553,7 +615,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         });
         await expect(page.locator('h1')).toHaveCount(1);
         const navRows = await page
-          .locator('header nav a')
+          .locator('#main-nav a')
           .evaluateAll(
             (links) =>
               new Set(links.map((link) => link.getBoundingClientRect().top))
