@@ -20,7 +20,7 @@ const services = (await getCollection('services')).sort(
     </div>
     <div class="split service-overview">
       <div>
-        <p>{site.home.servicesIntro}</p>
+        <p data-copy="Services">{site.home.servicesIntro}</p>
         <figure>
           <Picture
             src={rendering}
@@ -45,7 +45,7 @@ const services = (await getCollection('services')).sort(
                 <Icon name="diagonal" />
               </a>
             </h3>
-            <p>{data.description}</p>
+            <p data-copy={data.title}>{data.description}</p>
           </article>
         ))}
         <p class="scope-note">{site.services.scopeNote}</p>

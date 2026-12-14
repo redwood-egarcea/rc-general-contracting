@@ -730,3 +730,41 @@ p + :is(.button, .text-link),
     scroll-behavior: smooth;
   }
 }
+
+.admin-bar {
+  background: var(--navy);
+  color: #fffdf7;
+  display: flex;
+  justify-content: center;
+  gap: 12px 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 1rem;
+}
+.admin-bar a {
+  padding: 10px 4px;
+}
+.admin-bar a:hover {
+  color: #ffb197;
+}
+.content-photo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.5rem;
+}
+.solo-article {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+}
+.prose {
+  overflow-wrap: anywhere;
+}
+.prose li > p {
+  margin: 0;
+}
+.prose img + p,
+.prose p + ul {
+  margin-top: 16px;
+}

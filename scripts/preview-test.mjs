@@ -1,7 +1,10 @@
-import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
+import { randomBytes, createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 
+const isolated = process.argv.includes('--admin-tests');
+const directory = isolated ? '.wrangler/admin-tests' : '.wrangler/test';
 // A separate preview configuration keeps local credentials out of all dist artifacts.
 const config = JSON.parse(await readFile('dist/server/wrangler.json', 'utf8'));
 config.main = resolve('dist/server', config.main);
@@ -21,20 +24,38 @@ delete config.route;
 delete config.services;
 delete config.configPath;
 delete config.userConfigPath;
-await mkdir('.wrangler/test', { recursive: true });
-await writeFile('.wrangler/test/wrangler.json', JSON.stringify(config));
-await copyFile('.dev.vars.example', '.wrangler/test/.dev.vars');
+await mkdir(directory, { recursive: true });
+await writeFile(directory + '/wrangler.json', JSON.stringify(config));
+const passwordPath = directory + '/admin-password.txt';
+const password = await readFile(passwordPath, 'utf8').catch(async (error) => {
+  if (error.code !== 'ENOENT') throw error;
+  const secret = randomBytes(32).toString('base64url');
+  await writeFile(passwordPath, secret, { mode: 0o600, flag: 'wx' });
+  return secret;
+});
+const hash = createHash('sha256').update(password.trim()).digest('hex');
+await writeFile(
+  directory + '/.dev.vars',
+  (await readFile('.dev.vars.example', 'utf8')) +
+    '\nADMIN_PASSWORD_SHA256=' +
+    hash +
+    '\n',
+  { mode: 0o600 },
+);
 const child = spawn(
   process.execPath,
   [
     'node_modules/wrangler/bin/wrangler.js',
     'dev',
     '--config',
-    '.wrangler/test/wrangler.json',
+    directory + '/wrangler.json',
     '--port',
-    '8797',
+    isolated ? '8798' : '8797',
     '--inspector-port',
-    '9337',
+    isolated ? '9338' : '9337',
+    ...(isolated
+      ? ['--persist-to', await mkdtemp(directory + '/storage-')]
+      : []),
     '--local',
   ],
   {

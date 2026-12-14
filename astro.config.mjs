@@ -50,7 +50,11 @@ export default defineConfig({
     prerenderEnvironment: 'node',
   }),
   session: false,
-  integrations: [sitemap({ filter: (url) => !url.includes('/404') })],
+  integrations: [
+    sitemap({
+      filter: (url) => !/\/(404|admin)(\/|$)/.test(new URL(url).pathname),
+    }),
+  ],
   vite: {
     build: { assetsInlineLimit: 0 },
     define: Object.fromEntries(

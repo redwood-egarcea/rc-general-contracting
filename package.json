@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "admin:password": "node scripts/admin-password.mjs",
     "prebuild": "node scripts/generate-static.mjs",
     "build": "astro build && node scripts/secure-build.mjs && node scripts/check-images.mjs",
     "preview": "astro preview",
@@ -24,6 +25,13 @@
     "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/source-sans-3": "^5.3.0",
     "astro": "^7.3.4",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-schema-list": "^1.6.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.4",
     "wrangler": "^4.137.0"
   },
   "allowScripts": {

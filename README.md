@@ -39,6 +39,18 @@ npm run build
 
 ## Editing content
 
+### Dashboard
+
+Open `/admin/` on the built Worker. The local preview above creates a private password in `.wrangler/test/admin-password.txt` on first start. Local changes stay in local Worker storage. Playwright exercises publishing on a separate port with its own disposable database.
+
+Sign in, choose an article or page, or use **Edit page** on the site while signed in. **New article** creates a guide. The web address becomes permanent on the first save. Use **Heading 2** to add sections to the article's table of contents. Add photos with the Photo button and a short description. The listing photo appears on the guide index.
+
+**Save draft** keeps changes private. **Preview** saves any changes and opens a private view. **Publish** immediately replaces the public version on that Worker, including the guide listing and sitemap. The article date is a display date. The editor has no scheduling or version history. If another tab has saved changes, copy any unsaved work before reloading. Sign out when finished.
+
+The dashboard edits article content, headings, metadata and selected text sections on the five main pages. Layout, navigation, verified reviews, company data, original image galleries and contact controls remain in code. Dashboard changes and uploads live in the `SiteContent` SQLite Durable Object. They survive deployments and are separate from Git. Published overrides take precedence over the built-in content below. Keep the object binding and migration history when updating the Worker. Retain at least one built-in Markdown guide as the article template. Published photo URLs remain accessible after a photo is removed from the text.
+
+### Source files
+
 - `src/content/site.json`: shared labels, page copy, metadata, image descriptions and supported company facts. Edit `areas.groups` to change the public guide, service-area links and contractor markup together. Keep group IDs stable for existing links.
 - `src/content/services.json` contains the service scope, questions and local links, validated by Zod.
 - Each Markdown file in [src/content/guides](src/content/guides) creates a page at `/guides/<filename>/`. Follow the first guide’s front matter and use second-level headings for the section links. The index lists the newest guides first. Add the page and its redirects to [docs/url-map.json](docs/url-map.json) for build and browser checks.
@@ -74,7 +86,7 @@ To update the HTML fallback for a future release, use `node scripts/record-googl
 
 ## Adding a page
 
-Write an Impeccable surface brief within the approved system. Create reusable components and a composition-only route under `src/pages/`. Use `Base.astro` with a title and description under 155 characters. Add the approved route or redirect to `docs/url-map.json`. Run the page critique and Taste preflight, then the applicable quality checks. Pages prerender by default; only `/api/*` exports `prerender = false`.
+Write an Impeccable surface brief within the approved system. Create reusable components and a composition-only route under `src/pages/`. Use `Base.astro` with a title and description under 155 characters. Add the approved route or redirect to `docs/url-map.json`. Run the page critique and Taste preflight, then the applicable quality checks. Public pages prerender by default. The Worker applies saved content to those templates. The dashboard and API routes run on the server.
 
 ## Configuration and secrets
 
@@ -88,8 +100,11 @@ Required secret names currently declared in Wrangler:
 - `TURNSTILE_REVEAL_SECRET_KEY`: Non-Interactive reveal widget.
 - `CONTACT_EMAIL` and `CONTACT_PHONE`: original public contact details.
 - `FORM_DESTINATION`: owner-supplied recipient, kept separate from the public email.
+- `ADMIN_PASSWORD_SHA256` stores the digest of a generated 256-bit admin credential.
 
-The five required secrets are installed in the live Worker. `EMAIL_FROM` and any provider API key will be added after a provider and verified sender are selected. Mirror the appropriate secrets in Workers Builds production/preview settings when that integration is connected. Never place them in public build variables, content, source, logs or GitHub workflow text.
+Before the first production dashboard deployment, run `npm run admin:password -- --production` from the repository root. Re-run only to rotate the password. This updates the live Worker secret through the rcgcinc profile and invalidates prior sessions. The command writes the password once to a private, Git-ignored file under `.wrangler/private/` and sends only the digest to Wrangler. Move the password to the owner's password manager and remove the local copy after verifying sign-in. Use only generated credentials. Without the secret sign-in is disabled. Sessions expire after eight hours and sign-in is limited to five attempts per minute per IP at each Cloudflare location.
+
+`EMAIL_FROM` and any provider API key will be added after a provider and verified sender are selected. Mirror the appropriate secrets in Workers Builds production/preview settings when that integration is connected. Never place them in public build variables, content, source, logs or GitHub workflow text.
 
 To set or rotate a configured secret, use the interactive prompt:
 
