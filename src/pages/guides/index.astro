@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import AreaSummary from '../../components/AreaSummary.astro';
+import GuideDate from '../../components/GuideDate.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../lib/site';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.published.localeCompare(a.data.published),
+);
+---
+
+<Base title={site.guides.title} description={site.guides.description}>
+  <PageHero
+    heading={site.guides.heading}
+    intro={site.guides.intro}
+    enquiry={false}
+  />
+  <div class="wrap section guide-list">
+    {guides.map(({ id, data }, index) => (
+      <article class="split">
+        <Picture
+          src={data.cover}
+          alt={data.alt}
+          widths={[360, 720, 960]}
+          sizes="(max-width: 840px) min(88vw, 648px), min(640px, 36vw)"
+          formats={['avif', 'webp']}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : 'auto'}
+        />
+        <div>
+          <p>
+            <GuideDate date={data.published} />
+          </p>
+          <h2 id={id}>{data.title}</h2>
+          <p>{data.description}</p>
+          <a
+            class="text-link"
+            href={`/guides/${id}/`}
+            id={`read-${id}`}
+            aria-labelledby={`read-${id} ${id}`}
+          >
+            Read the guide <Icon name="next" />
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <AreaSummary />
+</Base>
+
+<style>
+  .split {
+    position: relative;
+    align-items: center;
+  }
+  article + article {
+    margin-top: var(--section-space);
+  }
+  .text-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  article:has(a:hover) h2 {
+    color: var(--color-action);
+  }
+  article p:first-child {
+    margin-bottom: 16px;
+    font-size: 1rem;
+    color: var(--color-action);
+    font-weight: 600;
+  }
+  article :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>

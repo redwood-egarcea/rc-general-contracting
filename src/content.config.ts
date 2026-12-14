@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const services = defineCollection({
@@ -30,4 +30,18 @@ const testimonials = defineCollection({
     ratingLabel: z.string(),
   }),
 });
-export const collections = { services, testimonials };
+const guides = defineCollection({
+  loader: glob({ base: './src/content/guides', pattern: '*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      topic: z.string(),
+      description: z.string().max(154),
+      published: z.iso.date(),
+      cover: image(),
+      alt: z.string(),
+      intro: z.string(),
+    }),
+});
+
+export const collections = { services, testimonials, guides };

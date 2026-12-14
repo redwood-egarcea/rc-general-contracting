@@ -20,6 +20,10 @@
       "href": "/service-areas/"
     },
     {
+      "label": "Guides",
+      "href": "/guides/"
+    },
+    {
       "label": "About",
       "href": "/#about"
     },
@@ -68,6 +72,12 @@
     "scopeNote": "Our services are not limited to this list. Tell us what you have in mind.",
     "indexLabel": "Service categories",
     "fullPhoto": "View the complete construction photo"
+  },
+  "guides": {
+    "heading": "Project guides",
+    "title": "Construction and renovation guides | RC General Contracting",
+    "description": "Plan a renovation or new build in Bruce or Huron County. Find local building programs and see what to include in your construction budget.",
+    "intro": "Planning a build in Bruce or Huron County? See what to ask your contractor, which costs to include in a quote and when to apply for local funding."
   },
   "areas": {
     "title": "Where we build | Kincardine, Saugeen Shores & Huron County",

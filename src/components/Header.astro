@@ -23,7 +23,13 @@ import { site } from '../lib/site';
         <a
           href={href}
           aria-current={Astro.url.pathname === href ? 'page' : undefined}
-          class:list={[{ 'button contact-link': href === '/contact/' }]}
+          class:list={[
+            {
+              'button contact-link': href === '/contact/',
+              'current-section':
+                href === '/guides/' && Astro.url.pathname.startsWith(href),
+            },
+          ]}
         >
           {label}
           {href === '/contact/' && <Icon name="diagonal" />}

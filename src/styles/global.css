@@ -353,7 +353,8 @@ nav a {
 .header-bar nav {
   align-items: stretch;
 }
-.header-bar nav [aria-current]:not(.button) {
+.header-bar nav [aria-current]:not(.button),
+.header-bar nav .current-section {
   text-decoration: underline;
 }
 .header-bar .contact-link {
@@ -493,10 +494,10 @@ p + :is(.button, .text-link),
 .related-links a[rel='external']:hover {
   color: var(--color-action);
 }
-.detail-layout + .area-summary {
+:is(.detail-layout, .guide-list) + .area-summary {
   position: relative;
 }
-.detail-layout + .area-summary::before,
+:is(.detail-layout, .guide-list) + .area-summary::before,
 .about::before {
   content: '';
   position: absolute;
@@ -538,9 +539,10 @@ p + :is(.button, .text-link),
     font-size: 1.125rem;
   }
 }
-@media (max-width: 58.75rem) {
+@media (max-width: 62rem) {
   .header-bar {
     min-height: 76px;
+    gap: 16px;
   }
   .brand {
     font-size: 1.125rem;
@@ -552,7 +554,7 @@ p + :is(.button, .text-link),
   }
   .header-bar nav,
   .footer-top nav {
-    gap: 16px;
+    gap: 14px;
   }
   .header-bar .contact-link {
     min-height: 44px;
